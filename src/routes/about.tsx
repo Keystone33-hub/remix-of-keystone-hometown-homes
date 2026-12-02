@@ -87,7 +87,7 @@ function Page() {
               <p>
                 I help first-time buyers find their dream home, empty nesters downsize and sell the
                 family home, growing families move into a more comfortable space, investors find
-                their next opportunity, and sellers relocate or retire to Florida.
+                their next opportunity, and sellers relocate or retire.
               </p>
               <p>
                 I'm also proud to mentor the agents in our office on training, new agent

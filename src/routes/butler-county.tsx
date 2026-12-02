@@ -89,7 +89,7 @@ export const Route = createFileRoute("/butler-county")({
               name: "I'm relocating. Can you help me sell in Butler County and plan my move?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Yes. Keystone regularly helps sellers who are moving on, including those heading south to Florida. We plan pricing, preparation and timing around your move so the sale fits your schedule.",
+                text: "Yes. Keystone regularly helps sellers who are moving out of the area for work, family or retirement. We plan pricing, preparation and timing around your move so the sale fits your schedule.",
               },
             },
           ],
@@ -380,9 +380,9 @@ function Page() {
               </summary>
               <div className="answer">
                 <p>
-                  Yes. Keystone regularly helps sellers who are moving on, including those heading
-                  south to Florida. We plan pricing, preparation and timing around your move so the
-                  sale fits your schedule.
+                  Yes. Keystone regularly helps sellers who are moving out of the area for work,
+                  family or retirement. We plan pricing, preparation and timing around your move so
+                  the sale fits your schedule.
                 </p>
               </div>
             </details>

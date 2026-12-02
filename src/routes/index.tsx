@@ -39,9 +39,9 @@ function Page() {
             </h1>
             <p className="hero-tagline">Bigger is not always better.</p>
             <p className="lead">
-              Buying your first home, moving up, downsizing, investing or heading south to Florida,
-              you'll work with a small local team and a broker who is personally accountable for
-              every transaction.
+              Buying your first home, moving up, downsizing, investing or relocating, you'll work
+              with a small local team and a broker who is personally accountable for every
+              transaction.
             </p>
             <div className="btn-row mt-3">
               <a className="btn btn-primary" href="/sell">

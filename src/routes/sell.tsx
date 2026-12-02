@@ -105,10 +105,10 @@ function Page() {
               </p>
             </article>
             <article className="card">
-              <h3>Relocating or retiring to Florida</h3>
+              <h3>Relocating out of the area</h3>
               <p>
-                Trading snow shovels for sunshine? We'll coordinate the sale from start to finish,
-                even after you've moved, so you can focus on your new life down south.
+                Moving for work, family or retirement? We'll coordinate the sale from start to
+                finish, even after you've moved, so you can focus on your next chapter.
               </p>
             </article>
             <article className="card">
