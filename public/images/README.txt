@@ -12,6 +12,7 @@ Put the site photos in this folder with exactly these names:
 Shortcut: run  bash copy-images.sh  from the project root.
 Until a photo is here, the site shows a branded placeholder in its spot.
 
-Adding Jordan's or Debra's headshot later: save it here as
-jordan-jenkins-headshot.jpg / debra-monteleone-headshot.jpg and follow
-src/routes/index.tsx and about.tsx (swap the initials placeholder for an <Img>).
+  jordan-jenkins-headshot.jpg        Jordan's headshot (Home, About)
+  debra-monteleone-headshot.jpg      Debra's headshot (Home, About)
+
+To swap any photo, save the new one here under the same file name.

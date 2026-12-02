@@ -105,13 +105,14 @@ function Page() {
           <article className="bio" id="jordan" aria-labelledby="jordan-name">
             <div className="bio-photo">
               <div className="avatar">
-                <div
-                  className="avatar-initials"
-                  role="img"
-                  aria-label="Initials placeholder for Jordan Jenkins"
-                >
-                  <span>JJ</span>
-                </div>
+                <Img
+                  src="images/jordan-jenkins-headshot.jpg"
+                  alt="Jordan Jenkins, Realtor"
+                  width={300}
+                  height={300}
+                  loading="lazy"
+                  fallback="initials:JJ"
+                />
               </div>
               <ul className="agent-contact">
                 <li>
@@ -145,13 +146,14 @@ function Page() {
           <article className="bio" id="debra" aria-labelledby="debra-name">
             <div className="bio-photo">
               <div className="avatar">
-                <div
-                  className="avatar-initials"
-                  role="img"
-                  aria-label="Initials placeholder for Debra Monteleone"
-                >
-                  <span>DM</span>
-                </div>
+                <Img
+                  src="images/debra-monteleone-headshot.jpg"
+                  alt="Debra Monteleone, Realtor"
+                  width={300}
+                  height={300}
+                  loading="lazy"
+                  fallback="initials:DM"
+                />
               </div>
               <ul className="agent-contact">
                 <li>

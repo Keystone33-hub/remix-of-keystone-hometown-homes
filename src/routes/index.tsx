@@ -311,13 +311,14 @@ function Page() {
             </article>
             <article className="card agent-card">
               <div className="avatar">
-                <div
-                  className="avatar-initials"
-                  role="img"
-                  aria-label="Initials placeholder for Jordan Jenkins"
-                >
-                  <span>JJ</span>
-                </div>
+                <Img
+                  src="images/jordan-jenkins-headshot.jpg"
+                  alt="Jordan Jenkins, Realtor"
+                  width={300}
+                  height={300}
+                  loading="lazy"
+                  fallback="initials:JJ"
+                />
               </div>
               <h3>Jordan Jenkins</h3>
               <p className="agent-role">Realtor</p>
@@ -354,13 +355,14 @@ function Page() {
             </article>
             <article className="card agent-card">
               <div className="avatar">
-                <div
-                  className="avatar-initials"
-                  role="img"
-                  aria-label="Initials placeholder for Debra Monteleone"
-                >
-                  <span>DM</span>
-                </div>
+                <Img
+                  src="images/debra-monteleone-headshot.jpg"
+                  alt="Debra Monteleone, Realtor"
+                  width={300}
+                  height={300}
+                  loading="lazy"
+                  fallback="initials:DM"
+                />
               </div>
               <h3>Debra Monteleone</h3>
               <p className="agent-role">Realtor</p>
