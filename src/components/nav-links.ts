@@ -9,6 +9,40 @@ export const navLinks = [
   { to: "/market-snapshot", label: "Market Snapshot" },
 ] as const;
 
+/** Main menu: About first, sub-pages tucked under their parent. */
+export const menu: { to: string; label: string; sub?: { to: string; label: string }[] }[] = [
+  { to: "/about", label: "About" },
+  {
+    to: "/buy",
+    label: "Buy",
+    sub: [
+      { to: "/buy", label: "Buy a home" },
+      { to: "/mortgage-calculator", label: "Mortgage calculator" },
+    ],
+  },
+  { to: "/sell", label: "Sell" },
+  { to: "/market-snapshot", label: "Market Snapshot" },
+  {
+    to: "/careers",
+    label: "Careers",
+    sub: [
+      { to: "/careers", label: "Join our team" },
+      { to: "/re-class-coupons", label: "RE class coupons" },
+    ],
+  },
+];
+
+/**
+ * Social profiles: paste each full profile address between the quotes.
+ * Until then the icons show as placeholders and aren't clickable.
+ */
+export const socials = [
+  { name: "Facebook", url: "" },
+  { name: "Instagram", url: "" },
+  { name: "LinkedIn", url: "" },
+  { name: "YouTube", url: "" },
+] as const;
+
 export const counties = [
   "Allegheny",
   "Butler",

@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Img } from "./img";
-import { navLinks } from "./nav-links";
+import { menu } from "./nav-links";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -54,17 +54,33 @@ export function SiteHeader() {
           </button>
           <nav className={`site-nav${open ? " open" : ""}`} id="site-nav" aria-label="Main">
             <ul>
-              {navLinks.map((l) => (
-                <li key={l.to}>
-                  <Link
-                    to={l.to}
-                    activeOptions={{ exact: true }}
-                    activeProps={{ "aria-current": "page" }}
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+              {menu.map((l) => {
+                const active = pathname === l.to || !!l.sub?.some((x) => x.to === pathname);
+                const current = pathname === l.to ? "page" : undefined;
+                return (
+                  <li key={l.to} className={l.sub ? "has-sub" : undefined}>
+                    <Link
+                      to={l.to}
+                      aria-current={current}
+                      className={active ? "is-active" : undefined}
+                    >
+                      {l.label}
+                      {l.sub && <span className="caret" aria-hidden="true"></span>}
+                    </Link>
+                    {l.sub && (
+                      <ul className="sub-nav" aria-label={l.label}>
+                        {l.sub.map((x) => (
+                          <li key={x.to}>
+                            <Link to={x.to} aria-current={pathname === x.to ? "page" : undefined}>
+                              {x.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
               <li className="nav-call">
                 <a href="tel:+14124800393">Call 412-480-0393</a>
               </li>

@@ -285,8 +285,12 @@ function Page() {
           </div>
           <div className="grid grid-2">
             <a className="card card-accent path-card" href="/buy">
-              <span className="num" aria-hidden="true">
-                01
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 11l9-7 9 7" />
+                  <path d="M5 10v10h14V10" />
+                  <path d="M10 20v-6h4v6" />
+                </svg>
               </span>
               <h3>Buying in Washington County</h3>
               <p>
@@ -296,8 +300,11 @@ function Page() {
               <span className="more">Start my home search &rarr;</span>
             </a>
             <a className="card card-accent path-card" href="/sell">
-              <span className="num" aria-hidden="true">
-                02
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12l-8 8-9-9V3h8z" />
+                  <circle cx="7.5" cy="7.5" r="1.5" />
+                </svg>
               </span>
               <h3>Selling in Washington County</h3>
               <p>

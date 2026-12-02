@@ -58,11 +58,6 @@ function Page() {
               </a>
             </p>
           </div>
-          <svg className="hero-keystone" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
-            <path pathLength="1" d="M8 8 H232 L196 252 H44 Z" />
-            <path pathLength="1" d="M30 26 H210 L180 234 H60 Z" />
-            <path pathLength="1" d="M92 8 L104 252 M148 8 L136 252" />
-          </svg>
           <Img
             className="hero-logo"
             src="images/keystone-logo.jpg"
@@ -83,8 +78,12 @@ function Page() {
           </div>
           <div className="grid grid-3">
             <a className="card card-accent path-card" href="/buy">
-              <span className="num" aria-hidden="true">
-                01
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 11l9-7 9 7" />
+                  <path d="M5 10v10h14V10" />
+                  <path d="M10 20v-6h4v6" />
+                </svg>
               </span>
               <h3>Buy</h3>
               <p>
@@ -94,8 +93,11 @@ function Page() {
               <span className="more">Start my home search &rarr;</span>
             </a>
             <a className="card card-accent path-card" href="/sell">
-              <span className="num" aria-hidden="true">
-                02
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12l-8 8-9-9V3h8z" />
+                  <circle cx="7.5" cy="7.5" r="1.5" />
+                </svg>
               </span>
               <h3>Sell</h3>
               <p>
@@ -105,8 +107,13 @@ function Page() {
               <span className="more">What's my home worth? &rarr;</span>
             </a>
             <a className="card card-accent path-card" href="/buy#investors">
-              <span className="num" aria-hidden="true">
-                03
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 17l4-4" />
+                  <path d="M3 21v-4h4l2-2" />
+                  <circle cx="15" cy="9" r="6" />
+                  <path d="M15 7v4M13 9h4" />
+                </svg>
               </span>
               <h3>Invest</h3>
               <p>

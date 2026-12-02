@@ -711,8 +711,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   transition: transform .35s var(--ease);
 }
 .btn-dark:hover::after, .btn-outline:hover::after { transform: translateX(5px); }
-.path-card .more { transition: letter-spacing .4s var(--ease); }
-.path-card:hover .more { letter-spacing: .26em; }
 @media (max-width: 560px) {
   .brand { flex: 0 1 auto; min-width: 0; gap: 10px; }
   .brand-name { font-size: .68rem; letter-spacing: .1em; line-height: 1.35; }
@@ -766,45 +764,15 @@ h2 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.05; }
 .hero-meta { animation-delay: .9s; }
 @keyframes kv-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-/* Home hero: a keystone drawn in fine gold line behind the logo */
-.hero-home .hero-grid > :last-child { position: relative; }
-.hero-home .hero-grid { position: relative; }
-.hero-keystone {
-  position: absolute; right: -40px; top: 50%; width: min(520px, 46vw); height: auto; translate: 0 -50%;
-  fill: none; stroke: var(--gold); stroke-width: .6; opacity: .45; pointer-events: none;
-}
-.hero-keystone path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: kv-draw 3.2s var(--ease) .3s forwards; }
-.hero-keystone path:nth-child(2) { animation-delay: .7s; opacity: .6; }
-.hero-keystone path:nth-child(3) { animation-delay: 1.2s; opacity: .45; }
-@keyframes kv-draw { to { stroke-dashoffset: 0; } }
-.hero-logo { position: relative; outline: 0; opacity: 0; animation: kv-logo 1.6s var(--ease) .9s forwards; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
-@keyframes kv-logo { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
-@media (max-width: 900px) { .hero-keystone { width: 300px; right: -90px; top: 120px; opacity: .25; } }
+/* Home hero logo: gentle fade-in, keeps its offset gold frame */
+.hero-logo { opacity: 0; animation: kv-logo 1.4s var(--ease) .6s forwards; }
+@keyframes kv-logo { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 
 /* Hero portraits: wipe up into place */
 .hero-photo img { animation: kv-wipe 1.6s var(--ease) .35s both; }
 .hero-photo::before { opacity: 0; animation: kv-fade 1.2s var(--ease) 1.2s forwards; }
 @keyframes kv-wipe { from { clip-path: inset(100% 0 0 0); transform: scale(1.12); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes kv-fade { to { opacity: 1; } }
-
-/* Path cards: oversized outline numerals and a navy fill that rises on hover */
-.path-card { overflow: hidden; }
-.path-card::after {
-  content: ""; position: absolute; inset: 0; background: var(--navy); z-index: 0;
-  transform: scaleY(0); transform-origin: bottom; transition: transform .75s var(--ease);
-}
-.path-card > * { position: relative; z-index: 1; }
-.path-card.card-accent::before { z-index: 2; }
-.path-card .num {
-  display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(4rem, 7vw, 5.6rem); line-height: .9; margin-bottom: 34px;
-  color: transparent; -webkit-text-stroke: 1px var(--bronze); transition: -webkit-text-stroke-color .6s var(--ease), color .6s var(--ease), transform .8s var(--ease);
-}
-.path-card h3, .path-card p { transition: color .6s var(--ease); }
-.path-card:hover::after { transform: scaleY(1); }
-.path-card:hover .num { -webkit-text-stroke-color: var(--gold); transform: translateX(8px); }
-.path-card:hover h3 { color: var(--cream); }
-.path-card:hover p { color: rgba(250, 241, 232, .8); }
-.path-card:hover .more { color: var(--gold); }
 
 /* County ticker: slow, continuous, alternating solid and outline type */
 .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 0; margin-top: 8px; }
@@ -832,7 +800,6 @@ h2 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.05; }
 @media (prefers-reduced-motion: reduce) {
   .hero h1.split-lines .line > span, .hero h1, .hero .eyebrow, .hero-tagline, .hero .lead, .hero .btn-row, .hero-meta,
   .hero .updated-pill, .hero .confidential, .hero-logo, .hero-photo::before { opacity: 1 !important; transform: none !important; }
-  .hero-keystone path { stroke-dashoffset: 0; }
   .hero-photo img { clip-path: none; }
   .reveal-wipe > * { clip-path: none; }
 }
@@ -862,3 +829,62 @@ h2 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.05; }
 }
 .county-card .county-link { display: inline-block; margin-top: 22px; font-family: var(--font-label); font-weight: 600; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
 .footer-counties { grid-template-columns: 1fr 1fr; gap: 8px 16px !important; margin-bottom: 18px !important; }
+
+/* ---------- Main menu: five clear choices, sub-pages in dropdowns ---------- */
+.site-nav ul { gap: 6px; }
+.site-nav a { font-size: .74rem; letter-spacing: .18em; padding: 12px 16px; }
+.site-nav a::after { left: 16px; right: 16px; }
+.site-nav a.is-active { color: var(--bronze-text); }
+.site-nav a.is-active::after { transform: scaleX(1); }
+.site-nav .caret {
+  display: inline-block; width: 6px; height: 6px; margin-left: 9px; vertical-align: 3px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg);
+  transition: transform .35s var(--ease);
+}
+.has-sub { position: relative; }
+.sub-nav { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 1024px) {
+  .sub-nav {
+    position: absolute; left: 0; top: 100%; min-width: 240px; padding: 12px 0 !important;
+    display: block !important; background: var(--white); border: 1px solid var(--line); border-top: 2px solid var(--gold);
+    box-shadow: 0 24px 40px -24px rgba(5, 19, 56, .35);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s linear .3s;
+  }
+  .has-sub:hover > .sub-nav, .has-sub:focus-within > .sub-nav {
+    opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  .has-sub:hover .caret, .has-sub:focus-within .caret { transform: translateY(3px) rotate(225deg); }
+  .sub-nav a { padding: 12px 22px; font-size: .7rem; letter-spacing: .14em; white-space: nowrap; }
+  .sub-nav a::after { left: 22px; right: auto; width: 24px; bottom: 6px; }
+}
+/* Fewer items, so the full menu fits down to tablet width */
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .nav-toggle { display: none; }
+  .site-nav {
+    position: static; visibility: visible; opacity: 1; transform: none; background: none; border: 0; box-shadow: none;
+    max-height: none; overflow: visible; transition: none;
+  }
+  .site-nav ul { flex-direction: row; align-items: center; padding: 0; gap: 2px; }
+  .site-nav li { border-bottom: 0; }
+  .site-nav a { padding: 12px 11px; font-size: .7rem; letter-spacing: .14em; }
+  .site-nav .nav-call { display: none; }
+  .site-nav .sub-nav a { padding: 12px 22px; }
+}
+@media (max-width: 1023px) {
+  .sub-nav { padding: 0 0 12px 18px !important; border-left: 1px solid var(--line); margin-left: 2px !important; }
+  .site-nav .sub-nav li { border-bottom: 0; }
+  .site-nav .sub-nav a { padding: 10px 2px; font-size: .7rem; color: var(--muted); }
+  .site-nav .caret { display: none; }
+}
+@media (min-width: 1200px) { .header-call { display: inline-flex; } }
+
+/* ---------- Social links (placeholders until profile addresses are added) ---------- */
+.social-links { display: flex !important; gap: 10px !important; list-style: none; padding: 0; margin: 0; }
+.social-links a, .social-links .social-soon {
+  width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(245, 165, 43, .45); color: var(--gold);
+  transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+}
+.social-links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.social-links a:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+.social-links .social-soon { opacity: .55; cursor: default; }
