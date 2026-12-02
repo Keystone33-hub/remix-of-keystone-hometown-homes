@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BuyRouteImport } from './routes/buy'
+import { Route as CareersRouteImport } from './routes/careers'
+import { Route as MarketSnapshotRouteImport } from './routes/market-snapshot'
+import { Route as MortgageCalculatorRouteImport } from './routes/mortgage-calculator'
+import { Route as ReClassCouponsRouteImport } from './routes/re-class-coupons'
+import { Route as SellRouteImport } from './routes/sell'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuyRoute = BuyRouteImport.update({
+  id: '/buy',
+  path: '/buy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketSnapshotRoute = MarketSnapshotRouteImport.update({
+  id: '/market-snapshot',
+  path: '/market-snapshot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MortgageCalculatorRoute = MortgageCalculatorRouteImport.update({
+  id: '/mortgage-calculator',
+  path: '/mortgage-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReClassCouponsRoute = ReClassCouponsRouteImport.update({
+  id: '/re-class-coupons',
+  path: '/re-class-coupons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SellRoute = SellRouteImport.update({
+  id: '/sell',
+  path: '/sell',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/buy': typeof BuyRoute
+  '/careers': typeof CareersRoute
+  '/market-snapshot': typeof MarketSnapshotRoute
+  '/mortgage-calculator': typeof MortgageCalculatorRoute
+  '/re-class-coupons': typeof ReClassCouponsRoute
+  '/sell': typeof SellRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/buy': typeof BuyRoute
+  '/careers': typeof CareersRoute
+  '/market-snapshot': typeof MarketSnapshotRoute
+  '/mortgage-calculator': typeof MortgageCalculatorRoute
+  '/re-class-coupons': typeof ReClassCouponsRoute
+  '/sell': typeof SellRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/buy': typeof BuyRoute
+  '/careers': typeof CareersRoute
+  '/market-snapshot': typeof MarketSnapshotRoute
+  '/mortgage-calculator': typeof MortgageCalculatorRoute
+  '/re-class-coupons': typeof ReClassCouponsRoute
+  '/sell': typeof SellRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/buy'
+    | '/careers'
+    | '/market-snapshot'
+    | '/mortgage-calculator'
+    | '/re-class-coupons'
+    | '/sell'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/buy'
+    | '/careers'
+    | '/market-snapshot'
+    | '/mortgage-calculator'
+    | '/re-class-coupons'
+    | '/sell'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/buy'
+    | '/careers'
+    | '/market-snapshot'
+    | '/mortgage-calculator'
+    | '/re-class-coupons'
+    | '/sell'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BuyRoute: typeof BuyRoute
+  CareersRoute: typeof CareersRoute
+  MarketSnapshotRoute: typeof MarketSnapshotRoute
+  MortgageCalculatorRoute: typeof MortgageCalculatorRoute
+  ReClassCouponsRoute: typeof ReClassCouponsRoute
+  SellRoute: typeof SellRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buy': {
+      id: '/buy'
+      path: '/buy'
+      fullPath: '/buy'
+      preLoaderRoute: typeof BuyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market-snapshot': {
+      id: '/market-snapshot'
+      path: '/market-snapshot'
+      fullPath: '/market-snapshot'
+      preLoaderRoute: typeof MarketSnapshotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mortgage-calculator': {
+      id: '/mortgage-calculator'
+      path: '/mortgage-calculator'
+      fullPath: '/mortgage-calculator'
+      preLoaderRoute: typeof MortgageCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/re-class-coupons': {
+      id: '/re-class-coupons'
+      path: '/re-class-coupons'
+      fullPath: '/re-class-coupons'
+      preLoaderRoute: typeof ReClassCouponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sell': {
+      id: '/sell'
+      path: '/sell'
+      fullPath: '/sell'
+      preLoaderRoute: typeof SellRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BuyRoute: BuyRoute,
+  CareersRoute: CareersRoute,
+  MarketSnapshotRoute: MarketSnapshotRoute,
+  MortgageCalculatorRoute: MortgageCalculatorRoute,
+  ReClassCouponsRoute: ReClassCouponsRoute,
+  SellRoute: SellRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

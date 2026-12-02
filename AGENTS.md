@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Shared header/footer live in src/components and wrap <Outlet /> in __root.tsx; nav items come from src/components/nav-links.ts so menu and footer stay in sync.
+- Brand colors are tokens (navy, gold, bronze, cream, --gradient-gold) in src/styles.css; use them, never raw hex in components.
