@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Shared header/footer live in src/components and wrap <Outlet /> in __root.tsx; nav items come from src/components/nav-links.ts so menu and footer stay in sync.
 - Brand colors are tokens (navy, gold, bronze, cream, --gradient-gold) in src/styles.css; use them, never raw hex in components.
+- Contact form submissions are validated with a shared zod schema (src/lib/contact-schema.ts) and inserted server-side into contact_submissions; the table has no anon access so leads stay private.
