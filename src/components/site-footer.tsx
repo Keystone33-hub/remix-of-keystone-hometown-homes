@@ -1,36 +1,70 @@
 import { Link } from "@tanstack/react-router";
-import { Logo } from "./logo";
-import { navLinks } from "./nav-links";
+import { Img } from "./img";
+import { counties, navLinks } from "./nav-links";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy text-cream/80">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
-        <div>
-          <Logo light />
-          <p className="mt-4 max-w-xs text-sm">A family-feel brokerage serving Western Pennsylvania. Bigger is not always better.</p>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <Link className="brand" to="/" aria-label="Keystone Signature Realty, home">
+              <Img
+                className="brand-logo"
+                src="/images/keystone-logo.jpg"
+                alt=""
+                width={54}
+                height={54}
+                loading="lazy"
+                fallback="logo-small"
+              />
+              <span className="brand-text">
+                <span className="brand-name">Keystone Signature Realty</span>
+                <span className="brand-sub">Western Pennsylvania</span>
+              </span>
+            </Link>
+            <p className="footer-tag">Bigger is not always better.</p>
+            <p>
+              A small, family-feel brokerage led by a broker who lives here, works here and raised
+              her family here.
+            </p>
+          </div>
+          <div>
+            <h2>Visit or call</h2>
+            <address>
+              Keystone Signature Realty LLC
+              <br />
+              1158 Pittsburgh Road, Suite 200
+              <br />
+              Valencia, PA 16059
+              <br />
+              <a href="tel:+14124800393">412-480-0393</a>
+              <br />
+              <a href="mailto:stacey.kovaly@gmail.com">stacey.kovaly@gmail.com</a>
+            </address>
+          </div>
+          <div>
+            <h2>Explore</h2>
+            <ul>
+              {navLinks.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Counties we serve</h2>
+            <p>{counties.join(", ")}</p>
+            <p>Stacey Kovaly, Broker/Owner</p>
+          </div>
         </div>
-        <div>
-          <h3 className="font-heading text-sm font-bold tracking-widest text-gold">VISIT OR CALL</h3>
-          <address className="mt-4 space-y-1 text-sm not-italic">
-            <p>1158 Pittsburgh Road, Suite 200</p>
-            <p>Valencia, PA 16059</p>
-            <p className="pt-2"><a href="tel:4124800393" className="hover:text-gold">412-480-0393</a></p>
-            <p><a href="mailto:stacey.kovaly@gmail.com" className="break-all hover:text-gold">stacey.kovaly@gmail.com</a></p>
-          </address>
-        </div>
-        <div>
-          <h3 className="font-heading text-sm font-bold tracking-widest text-gold">EXPLORE</h3>
-          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            {navLinks.map((l) => (
-              <li key={l.to}><Link to={l.to} className="hover:text-gold">{l.label}</Link></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-cream/10">
-        <div className="mx-auto max-w-7xl px-4 py-5 text-xs sm:px-6">
-          © {new Date().getFullYear()} Keystone Signature Realty LLC · Stacey Kovaly, Broker/Owner · License RM426281/RB070327
+        <div className="footer-bottom">
+          <p>
+            &copy; {new Date().getFullYear()} Keystone Signature Realty LLC. All rights reserved.
+          </p>
+          <p>PA License RM426281 / RB070327</p>
+          <p>Equal Housing Opportunity</p>
         </div>
       </div>
     </footer>

@@ -1,16 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ComingSoon } from "../components/coming-soon";
+import { MortgageCalculator } from "@/components/mortgage-calculator";
+
+const title = "Mortgage Calculator | Keystone Signature Realty";
+const description =
+  "Estimate your monthly mortgage payment, including property taxes, homeowners insurance and HOA dues, with Keystone Signature Realty's free calculator.";
 
 export const Route = createFileRoute("/mortgage-calculator")({
   head: () => ({
     meta: [
-      { title: "Mortgage Calculator | Keystone Signature Realty" },
-      { name: "description", content: "An easy monthly-payment calculator is coming soon." },
-      { property: "og:title", content: "Mortgage Calculator | Keystone Signature Realty" },
-      { property: "og:description", content: "An easy monthly-payment calculator is coming soon." },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ComingSoon title="Mortgage Calculator" blurb="An easy monthly-payment calculator is coming soon." />,
+  component: Page,
 });
+
+function Page() {
+  return (
+    <>
+      <section className="hero page-hero solo" aria-labelledby="mc-title">
+        <div className="wrap">
+          <p className="eyebrow">Plan your budget</p>
+          <h1 id="mc-title">Mortgage calculator</h1>
+          <p className="lead">
+            Enter a home price and interest rate to estimate your monthly payment, including taxes,
+            insurance and HOA dues. Results update as you type.
+          </p>
+        </div>
+      </section>
+
+      <section className="section bg-cream" aria-label="Calculator">
+        <div className="wrap">
+          <MortgageCalculator />
+        </div>
+      </section>
+    </>
+  );
+}

@@ -1,51 +1,80 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
-import { Logo } from "./logo";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Img } from "./img";
 import { navLinks } from "./nav-links";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Close the mobile menu on navigation and on Escape.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link to="/" aria-label="Keystone Signature Realty home" onClick={() => setOpen(false)}>
-          <Logo />
-        </Link>
-        <nav className="hidden items-center gap-5 xl:flex">
-          {navLinks.map((l) => (
-            <Link key={l.to} to={l.to} className="font-heading text-sm font-semibold text-navy hover:text-bronze" activeProps={{ className: "text-bronze" }}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <a href="tel:4124800393" className="hidden items-center gap-2 rounded-full bg-navy px-4 py-2 font-heading text-sm font-bold text-cream sm:inline-flex">
-            <Phone className="h-4 w-4 text-gold" /> 412-480-0393
-          </a>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+      <header className="site-header">
+        <div className="wrap header-inner">
+          <Link className="brand" to="/" aria-label="Keystone Signature Realty, home">
+            <Img
+              className="brand-logo"
+              src="/images/keystone-logo.jpg"
+              alt=""
+              width={54}
+              height={54}
+              fallback="logo-small"
+            />
+            <span className="brand-text">
+              <span className="brand-name">Keystone Signature Realty</span>
+              <span className="brand-sub">Western Pennsylvania</span>
+            </span>
+          </Link>
           <button
+            ref={toggleRef}
+            className="nav-toggle"
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy xl:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="site-nav"
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <span className="bars" aria-hidden="true"></span> Menu
           </button>
-        </div>
-      </div>
-      {open && (
-        <nav className="border-t border-border bg-cream px-4 pb-5 xl:hidden">
-          {navLinks.map((l) => (
-            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block border-b border-border py-3.5 font-heading text-base font-semibold text-navy">
-              {l.label}
-            </Link>
-          ))}
-          <a href="tel:4124800393" className="mt-4 flex items-center justify-center gap-2 rounded-full bg-navy py-3 font-heading font-bold text-cream">
-            <Phone className="h-4 w-4 text-gold" /> Call 412-480-0393
+          <nav className={`site-nav${open ? " open" : ""}`} id="site-nav" aria-label="Main">
+            <ul>
+              {navLinks.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    activeOptions={{ exact: true }}
+                    activeProps={{ "aria-current": "page" }}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="nav-call">
+                <a href="tel:+14124800393">Call 412-480-0393</a>
+              </li>
+            </ul>
+          </nav>
+          <a className="header-call" href="tel:+14124800393">
+            412-480-0393
           </a>
-        </nav>
-      )}
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

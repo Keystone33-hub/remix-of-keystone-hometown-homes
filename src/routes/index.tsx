@@ -1,163 +1,424 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Award, Handshake, Home, KeyRound, Mail, MapPin, Phone, Search, ShieldCheck, TrendingUp } from "lucide-react";
-import { ContactForm } from "../components/contact-form";
-import hero from "../assets/home-hero.jpg.asset.json";
-import { KeystoneMark } from "../components/logo";
+import { createFileRoute } from "@tanstack/react-router";
+import { Img } from "@/components/img";
+import { LeadForm } from "@/components/lead-form";
 
-const desc = "Keystone Signature Realty is a family-feel brokerage in Valencia, PA guided by a broker who lives here, serving eight Western Pennsylvania counties.";
+const title = "Keystone Signature Realty | Western PA Real Estate, Valencia PA";
+const description =
+  "Keystone Signature Realty is a small Western Pennsylvania brokerage in Valencia, PA, led by Broker/Owner Stacey Kovaly. Buy, sell or invest across eight counties.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Keystone Signature Realty | Valencia, PA Real Estate" },
-      { name: "description", content: desc },
-      { property: "og:title", content: "Keystone Signature Realty | Valencia, PA Real Estate" },
-      { property: "og:description", content: desc },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: Page,
 });
 
-const counties = ["Allegheny", "Butler", "Beaver", "Westmoreland", "Washington", "Mercer", "Lawrence", "Armstrong"];
-
-const paths = [
-  { to: "/buy" as const, icon: KeyRound, title: "Buy", text: "From first homes to forever homes, find the right place across Western PA with a local guide." },
-  { to: "/sell" as const, icon: Home, title: "Sell", text: "Moving up, downsizing or heading to Florida? Get honest pricing advice and a plan that fits." },
-  { to: "/market-snapshot" as const, icon: TrendingUp, title: "Invest", text: "Weigh rentals and investment properties with someone who knows these neighborhoods." },
-];
-
-const why = [
-  { icon: Award, text: "Licensed in real estate for over 26 years" },
-  { icon: ShieldCheck, text: "Broker since 2011" },
-  { icon: MapPin, text: "Pine-Richland resident for more than 26 years" },
-  { icon: Handshake, text: "A broker who still works directly with clients and is accountable for every transaction" },
-];
-
-const team = [
-  { name: "Stacey Kovaly", role: "Broker/Owner", phone: "412-480-0393", email: "stacey.kovaly@gmail.com" },
-  { name: "Jordan Jenkins", role: "", phone: "724-974-1964", email: "jjenkinsrealtorpa@gmail.com" },
-  { name: "Brian Versetti Jr.", role: "", phone: "412-737-6787", email: "bversettijr@gmail.com" },
-  { name: "Debra Monteleone", role: "", phone: "724-721-6666", email: "debramonteleone192@gmail.com" },
-];
-
-const initials = (n: string) => n.split(" ").filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
-const tel = (p: string) => `tel:${p.replace(/\D/g, "")}`;
-
-function Index() {
+function Page() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-navy">
-        <img src={hero.url} alt="Brick family home on a tree-lined Western Pennsylvania street at golden hour" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/80 to-navy/40" />
-        <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-12 text-center sm:px-6 md:pb-24 md:pt-16">
-          <div data-logo-spot className="flex h-32 w-32 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gold/70 bg-navy/60 sm:h-40 sm:w-40">
-            <KeystoneMark className="h-14 w-14 opacity-90" />
-            <span className="mt-2 font-heading text-[0.65rem] font-bold tracking-widest text-gold">LOGO</span>
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="eyebrow">Keystone Signature Realty &middot; Valencia, PA</p>
+            <h1 id="hero-title">
+              Western Pennsylvania real estate, guided by a broker who lives here.
+            </h1>
+            <p className="hero-tagline">Bigger is not always better.</p>
+            <p className="lead">
+              Buying your first home, moving up, downsizing, investing or heading south to Florida,
+              you'll work with a small local team and a broker who is personally accountable for
+              every transaction.
+            </p>
+            <div className="btn-row mt-3">
+              <a className="btn btn-primary" href="/sell">
+                What's My Home Worth?
+              </a>
+              <a className="btn btn-outline" href="/buy">
+                Start My Home Search
+              </a>
+            </div>
+            <p className="hero-meta">
+              Call or text Stacey directly:{" "}
+              <a href="tel:+14124800393">
+                <strong>412-480-0393</strong>
+              </a>
+            </p>
           </div>
-          <p className="mt-8 font-heading text-xs font-bold tracking-[0.3em] text-gold sm:text-sm">KEYSTONE SIGNATURE REALTY</p>
-          <h1 className="mt-4 font-heading text-4xl font-black leading-[1.08] text-cream sm:text-6xl">
-            Western Pennsylvania real estate, guided by a broker who <span className="text-gold-gradient">lives here.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-cream/85 sm:text-xl">
-            A small brokerage with a family feel, because bigger is not always better.
+          <Img
+            className="hero-logo"
+            src="images/keystone-logo.jpg"
+            alt="Keystone Signature Realty logo: a gold and cream keystone with the letter K"
+            width={420}
+            height={420}
+            fallback="logo-hero"
+          />
+        </div>
+      </section>
+
+      <section className="section bg-cream" aria-labelledby="paths-title">
+        <div className="wrap">
+          <div className="section-head center">
+            <p className="eyebrow">How can we help?</p>
+            <h2 id="paths-title">Start where you are</h2>
+            <hr className="divider" />
+          </div>
+          <div className="grid grid-3">
+            <a className="card card-accent path-card" href="/buy">
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 11l9-7 9 7" />
+                  <path d="M5 10v10h14V10" />
+                  <path d="M10 20v-6h4v6" />
+                </svg>
+              </span>
+              <h3>Buy</h3>
+              <p>
+                First home, a bigger home for a growing family, or a simpler place for the next
+                chapter. We'll help you find it and walk you through every step.
+              </p>
+              <span className="more">Start my home search &rarr;</span>
+            </a>
+            <a className="card card-accent path-card" href="/sell">
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20 12l-8 8-9-9V3h8z" />
+                  <circle cx="7.5" cy="7.5" r="1.5" />
+                </svg>
+              </span>
+              <h3>Sell</h3>
+              <p>
+                Get a real value from a local broker, not a computer guess, plus a clear pricing
+                plan whether you're downsizing, moving up or relocating.
+              </p>
+              <span className="more">What's my home worth? &rarr;</span>
+            </a>
+            <a className="card card-accent path-card" href="/buy#investors">
+              <span className="icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 17l4-4" />
+                  <path d="M3 21v-4h4l2-2" />
+                  <circle cx="15" cy="9" r="6" />
+                  <path d="M15 7v4M13 9h4" />
+                </svg>
+              </span>
+              <h3>Invest</h3>
+              <p>
+                Looking for your next rental or investment property in Western PA? Work with agents
+                who know the towns, the neighborhoods and the numbers that matter to you.
+              </p>
+              <span className="more">Talk about investing &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section on-navy" aria-labelledby="why-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Why Keystone</p>
+            <h2 id="why-title">Experience you can reach by phone</h2>
+            <hr className="divider" />
+            <p className="lead">
+              At a big franchise, the broker can be a name on the door. At Keystone, the broker is
+              the person who answers your call.
+            </p>
+          </div>
+          <div className="why-grid">
+            <div className="why-item">
+              <div className="big grad-text">26+ years</div>
+              <h3>Licensed Realtor</h3>
+              <p>
+                Stacey has helped Western PA families buy and sell homes for more than 26 years.
+              </p>
+            </div>
+            <div className="why-item">
+              <div className="big grad-text">Since 2011</div>
+              <h3>Licensed broker</h3>
+              <p>
+                She earned her broker's license in 2011 and now leads Keystone Signature Realty.
+              </p>
+            </div>
+            <div className="why-item">
+              <div className="big grad-text">26+ years</div>
+              <h3>Pine-Richland resident</h3>
+              <p>
+                She lives here, works here and raised her family here. She doesn't just sell
+                neighborhoods.
+              </p>
+            </div>
+            <div className="why-item">
+              <div className="big grad-text">Every deal</div>
+              <h3>Hands-on and accountable</h3>
+              <p>
+                Stacey still works directly with clients every day and is accountable for every
+                transaction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-sm bg-cream" aria-labelledby="counties-title">
+        <div className="wrap center">
+          <p className="eyebrow">Where we work</p>
+          <h2 id="counties-title">Proudly serving eight Western PA counties</h2>
+          <hr className="divider" />
+          <ul className="tags center" aria-label="Counties we serve">
+            <li className="tag">Allegheny</li>
+            <li className="tag">Butler</li>
+            <li className="tag">Beaver</li>
+            <li className="tag">Westmoreland</li>
+            <li className="tag">Washington</li>
+            <li className="tag">Mercer</li>
+            <li className="tag">Lawrence</li>
+            <li className="tag">Armstrong</li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="team-title">
+        <div className="wrap">
+          <div className="section-head center">
+            <p className="eyebrow">Small team, big care</p>
+            <h2 id="team-title">Meet our team</h2>
+            <hr className="divider" />
+            <p className="lead">
+              A small office where everyone knows your name, and your file, and where the broker is
+              just down the hall.
+            </p>
+          </div>
+          <div className="team-banner">
+            <Img
+              src="images/team-fireplace.jpg"
+              alt="The Keystone Signature Realty team gathered together by a fireplace"
+              width={1600}
+              height={686}
+              loading="lazy"
+            />
+          </div>
+          <div className="grid grid-4">
+            <article className="card agent-card">
+              <div className="avatar">
+                <Img
+                  src="images/stacey-headshot-arms-crossed.png"
+                  alt="Stacey Kovaly, Broker/Owner of Keystone Signature Realty"
+                  width={300}
+                  height={300}
+                  loading="lazy"
+                  fallback="initials:SK"
+                />
+              </div>
+              <h3>Stacey Kovaly</h3>
+              <p className="agent-role">Broker/Owner</p>
+              <ul className="agent-contact">
+                <li>
+                  <a href="tel:+14124800393">412-480-0393</a>
+                </li>
+                <li>
+                  <a href="mailto:stacey.kovaly@gmail.com">stacey.kovaly@gmail.com</a>
+                </li>
+              </ul>
+            </article>
+            <article className="card agent-card">
+              <div className="avatar">
+                <div
+                  className="avatar-initials"
+                  role="img"
+                  aria-label="Initials placeholder for Jordan Jenkins"
+                >
+                  <span>JJ</span>
+                </div>
+              </div>
+              <h3>Jordan Jenkins</h3>
+              <p className="agent-role">Realtor</p>
+              <ul className="agent-contact">
+                <li>
+                  <a href="tel:+17249741964">724-974-1964</a>
+                </li>
+                <li>
+                  <a href="mailto:jjenkinsrealtorpa@gmail.com">jjenkinsrealtorpa@gmail.com</a>
+                </li>
+              </ul>
+            </article>
+            <article className="card agent-card">
+              <div className="avatar">
+                <Img
+                  src="images/brian-versetti-headshot.jpg"
+                  alt="Brian Versetti Jr., Realtor"
+                  width={300}
+                  height={300}
+                  loading="lazy"
+                  fallback="initials:BV"
+                />
+              </div>
+              <h3>Brian Versetti Jr.</h3>
+              <p className="agent-role">Realtor</p>
+              <ul className="agent-contact">
+                <li>
+                  <a href="tel:+14127376787">412-737-6787</a>
+                </li>
+                <li>
+                  <a href="mailto:bversettijr@gmail.com">bversettijr@gmail.com</a>
+                </li>
+              </ul>
+            </article>
+            <article className="card agent-card">
+              <div className="avatar">
+                <div
+                  className="avatar-initials"
+                  role="img"
+                  aria-label="Initials placeholder for Debra Monteleone"
+                >
+                  <span>DM</span>
+                </div>
+              </div>
+              <h3>Debra Monteleone</h3>
+              <p className="agent-role">Realtor</p>
+              <ul className="agent-contact">
+                <li>
+                  <a href="tel:+17247216666">724-721-6666</a>
+                </li>
+                <li>
+                  <a href="mailto:debramonteleone192@gmail.com">debramonteleone192@gmail.com</a>
+                </li>
+              </ul>
+            </article>
+          </div>
+          <p className="center mt-3">
+            <a className="btn btn-dark" href="/about">
+              Read our stories
+            </a>
           </p>
-          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Link to="/sell" className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-7 py-4 font-heading font-bold text-navy">
-              What's My Home Worth? <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/buy" className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-cream/70 px-7 py-4 font-heading font-bold text-cream hover:bg-cream hover:text-navy">
-              Start My Home Search <Search className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* Paths */}
-      <section className="bg-cream">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-          <p className="font-heading text-xs font-bold tracking-[0.3em] text-bronze">HOW CAN WE HELP?</p>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold text-navy sm:text-4xl">Choose your path</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {paths.map(({ to, icon: Icon, title, text }) => (
-              <Link key={title} to={to} className="group flex flex-col rounded-2xl border border-border bg-card p-7 shadow-sm transition-colors hover:border-gold">
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-navy"><Icon className="h-7 w-7 text-gold" /></span>
-                <h3 className="mt-5 font-heading text-2xl font-extrabold text-navy">{title}</h3>
-                <p className="mt-2 flex-1 text-navy/75">{text}</p>
-                <span className="mt-6 inline-flex items-center gap-2 font-heading font-bold text-bronze">Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why */}
-      <section className="bg-navy">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[2fr_3fr] md:py-24">
+      <section className="section bg-cream" id="contact" aria-labelledby="contact-title">
+        <div className="wrap split">
           <div>
-            <p className="font-heading text-xs font-bold tracking-[0.3em] text-gold">WHY KEYSTONE</p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-cream sm:text-4xl">Experience you can call directly.</h2>
-            <p className="mt-4 text-lg text-cream/80">In an arch, the keystone holds everything together. That's the role we take in your move.</p>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {why.map(({ icon: Icon, text }) => (
-              <li key={text} className="rounded-2xl border border-cream/15 p-6">
-                <Icon className="h-7 w-7 text-gold" />
-                <p className="mt-3 font-heading text-lg font-bold leading-snug text-cream">{text}</p>
+            <p className="eyebrow">Let's talk</p>
+            <h2 id="contact-title">Tell us what you're planning</h2>
+            <hr className="divider" />
+            <p className="lead">
+              Send a quick note and we'll be in touch within one business day. Prefer to talk now?
+              Call or text Stacey.
+            </p>
+            <ul className="feature-list mt-3">
+              <li>
+                <span className="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Call or text</strong>
+                  <span>
+                    <a href="tel:+14124800393">412-480-0393</a>
+                  </span>
+                </div>
               </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Counties */}
-      <section className="bg-cream">
-        <div className="mx-auto max-w-7xl px-4 py-14 text-center sm:px-6">
-          <h2 className="font-heading text-2xl font-extrabold text-navy sm:text-3xl">Counties we serve</h2>
-          <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
-            {counties.map((c) => (
-              <li key={c} className="rounded-full border-2 border-navy/15 bg-card px-4 py-2 font-heading text-sm font-bold text-navy">{c}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Team */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-24">
-          <p className="font-heading text-xs font-bold tracking-[0.3em] text-bronze">THE KEYSTONE FAMILY</p>
-          <h2 className="mt-2 font-heading text-3xl font-extrabold text-navy sm:text-4xl">Meet our team</h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((p) => (
-              <article key={p.name} className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-                <div data-photo-spot className="flex aspect-[4/3] items-center justify-center bg-navy">
-                  <span className="font-heading text-4xl font-black text-gold-gradient">{initials(p.name)}</span>
+              <li>
+                <span className="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Email</strong>
+                  <span>
+                    <a href="mailto:stacey.kovaly@gmail.com">stacey.kovaly@gmail.com</a>
+                  </span>
                 </div>
-                <div className="p-5">
-                  <h3 className="font-heading text-lg font-extrabold text-navy">{p.name}</h3>
-                  {p.role && <p className="font-heading text-xs font-bold tracking-widest text-bronze">{p.role.toUpperCase()}</p>}
-                  <a href={tel(p.phone)} className="mt-3 flex items-center gap-2 text-navy hover:text-bronze"><Phone className="h-4 w-4 shrink-0 text-bronze" />{p.phone}</a>
-                  <a href={`mailto:${p.email}`} className="mt-1.5 flex min-w-0 items-center gap-2 text-sm text-navy hover:text-bronze"><Mail className="h-4 w-4 shrink-0 text-bronze" /><span className="truncate">{p.email}</span></a>
+              </li>
+              <li>
+                <span className="check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 12l5 5L20 7" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Visit</strong>
+                  <span>1158 Pittsburgh Road, Suite 200, Valencia, PA 16059</span>
                 </div>
-              </article>
-            ))}
+              </li>
+            </ul>
           </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="bg-navy">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[2fr_3fr] md:py-24">
           <div>
-            <p className="font-heading text-xs font-bold tracking-[0.3em] text-gold">LET'S TALK</p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold text-cream sm:text-4xl">Tell us about your move.</h2>
-            <p className="mt-4 text-lg text-cream/80">Send a note and we'll reach out, or call the office directly.</p>
-            <a href="tel:4124800393" className="mt-6 flex items-center gap-2 font-heading text-xl font-bold text-gold"><Phone className="h-5 w-5" /> 412-480-0393</a>
-            <p className="mt-3 text-cream/70">1158 Pittsburgh Road, Suite 200<br />Valencia, PA 16059</p>
+            <LeadForm
+              id="home-form"
+              source="Home"
+              leadType="General Inquiry"
+              submitLabel="Send My Message"
+            >
+              <div className="field">
+                <label htmlFor="hf-name">
+                  Full name{" "}
+                  <span className="req" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input type="text" id="hf-name" name="name" autoComplete="name" required />
+              </div>
+              <div className="field">
+                <label htmlFor="hf-phone">
+                  Phone{" "}
+                  <span className="req" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input type="tel" id="hf-phone" name="phone" autoComplete="tel" required />
+              </div>
+              <div className="field full">
+                <label htmlFor="hf-email">
+                  Email{" "}
+                  <span className="req" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input type="email" id="hf-email" name="email" autoComplete="email" required />
+              </div>
+              <fieldset className="field full">
+                <legend>
+                  I want to{" "}
+                  <span className="req" aria-hidden="true">
+                    *
+                  </span>
+                </legend>
+                <div className="choice-row">
+                  <span className="choice">
+                    <input type="radio" id="hf-intent-0" name="intent" value="Buy" required />
+                    <label htmlFor="hf-intent-0">Buy</label>
+                  </span>
+                  <span className="choice">
+                    <input type="radio" id="hf-intent-1" name="intent" value="Sell" />
+                    <label htmlFor="hf-intent-1">Sell</label>
+                  </span>
+                  <span className="choice">
+                    <input type="radio" id="hf-intent-2" name="intent" value="Buy and sell" />
+                    <label htmlFor="hf-intent-2">Both</label>
+                  </span>
+                  <span className="choice">
+                    <input type="radio" id="hf-intent-3" name="intent" value="Invest" />
+                    <label htmlFor="hf-intent-3">Invest</label>
+                  </span>
+                </div>
+              </fieldset>
+              <div className="field full">
+                <label htmlFor="hf-message">Message</label>
+                <textarea
+                  id="hf-message"
+                  name="message"
+                  rows={4}
+                  placeholder="Tell us a little about what you're looking for"
+                ></textarea>
+              </div>
+            </LeadForm>
           </div>
-          <ContactForm />
         </div>
       </section>
     </>

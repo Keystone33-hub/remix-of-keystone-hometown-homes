@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import keystoneCss from "../keystone.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
@@ -84,22 +85,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Keystone Signature Realty | Western PA Real Estate" },
-      { name: "description", content: "Family-feel real estate brokerage in Valencia, PA serving eight Western Pennsylvania counties." },
+      {
+        name: "description",
+        content:
+          "Family-feel real estate brokerage in Valencia, PA serving eight Western Pennsylvania counties.",
+      },
       { name: "author", content: "Keystone Signature Realty LLC" },
       { property: "og:title", content: "Keystone Signature Realty" },
-      { property: "og:description", content: "Family-feel real estate brokerage in Valencia, PA serving eight Western Pennsylvania counties." },
+      {
+        property: "og:description",
+        content:
+          "Family-feel real estate brokerage in Valencia, PA serving eight Western Pennsylvania counties.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-          ],
+      { name: "theme-color", content: "#051338" },
+    ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: keystoneCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -124,15 +138,39 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useInternalLinkNavigation();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
-      <main>
+      <main id="main">
         <Outlet />
       </main>
       <SiteFooter />
     </QueryClientProvider>
   );
+}
+
+/**
+ * Page copy uses plain <a href="/buy"> links. Route same-site clicks through the
+ * router so they navigate instantly instead of reloading the whole page.
+ */
+function useInternalLinkNavigation() {
+  const router = useRouter();
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+        return;
+      const a = (e.target as HTMLElement).closest("a");
+      if (!a || a.target || a.hasAttribute("download")) return;
+      const url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin || a.getAttribute("href")?.startsWith("#")) return;
+      if (url.pathname === window.location.pathname && url.hash) return; // same-page anchor
+      e.preventDefault();
+      router.navigate({ href: url.pathname + url.search + url.hash });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [router]);
 }
