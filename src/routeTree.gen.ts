@@ -11,12 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AlleghenyCountyRouteImport } from './routes/allegheny-county'
+import { Route as ArmstrongCountyRouteImport } from './routes/armstrong-county'
+import { Route as BeaverCountyRouteImport } from './routes/beaver-county'
+import { Route as ButlerCountyRouteImport } from './routes/butler-county'
 import { Route as BuyRouteImport } from './routes/buy'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as LawrenceCountyRouteImport } from './routes/lawrence-county'
 import { Route as MarketSnapshotRouteImport } from './routes/market-snapshot'
+import { Route as MercerCountyRouteImport } from './routes/mercer-county'
 import { Route as MortgageCalculatorRouteImport } from './routes/mortgage-calculator'
 import { Route as ReClassCouponsRouteImport } from './routes/re-class-coupons'
 import { Route as SellRouteImport } from './routes/sell'
+import { Route as WashingtonCountyRouteImport } from './routes/washington-county'
+import { Route as WestmorelandCountyRouteImport } from './routes/westmoreland-county'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,6 +34,26 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlleghenyCountyRoute = AlleghenyCountyRouteImport.update({
+  id: '/allegheny-county',
+  path: '/allegheny-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArmstrongCountyRoute = ArmstrongCountyRouteImport.update({
+  id: '/armstrong-county',
+  path: '/armstrong-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeaverCountyRoute = BeaverCountyRouteImport.update({
+  id: '/beaver-county',
+  path: '/beaver-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ButlerCountyRoute = ButlerCountyRouteImport.update({
+  id: '/butler-county',
+  path: '/butler-county',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuyRoute = BuyRouteImport.update({
@@ -38,9 +66,19 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LawrenceCountyRoute = LawrenceCountyRouteImport.update({
+  id: '/lawrence-county',
+  path: '/lawrence-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MarketSnapshotRoute = MarketSnapshotRouteImport.update({
   id: '/market-snapshot',
   path: '/market-snapshot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MercerCountyRoute = MercerCountyRouteImport.update({
+  id: '/mercer-county',
+  path: '/mercer-county',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MortgageCalculatorRoute = MortgageCalculatorRouteImport.update({
@@ -58,80 +96,146 @@ const SellRoute = SellRouteImport.update({
   path: '/sell',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WashingtonCountyRoute = WashingtonCountyRouteImport.update({
+  id: '/washington-county',
+  path: '/washington-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WestmorelandCountyRoute = WestmorelandCountyRouteImport.update({
+  id: '/westmoreland-county',
+  path: '/westmoreland-county',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/allegheny-county': typeof AlleghenyCountyRoute
+  '/armstrong-county': typeof ArmstrongCountyRoute
+  '/beaver-county': typeof BeaverCountyRoute
+  '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
+  '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
+  '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
+  '/washington-county': typeof WashingtonCountyRoute
+  '/westmoreland-county': typeof WestmorelandCountyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/allegheny-county': typeof AlleghenyCountyRoute
+  '/armstrong-county': typeof ArmstrongCountyRoute
+  '/beaver-county': typeof BeaverCountyRoute
+  '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
+  '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
+  '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
+  '/washington-county': typeof WashingtonCountyRoute
+  '/westmoreland-county': typeof WestmorelandCountyRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/allegheny-county': typeof AlleghenyCountyRoute
+  '/armstrong-county': typeof ArmstrongCountyRoute
+  '/beaver-county': typeof BeaverCountyRoute
+  '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
+  '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
+  '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
+  '/washington-county': typeof WashingtonCountyRoute
+  '/westmoreland-county': typeof WestmorelandCountyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/allegheny-county'
+    | '/armstrong-county'
+    | '/beaver-county'
+    | '/butler-county'
     | '/buy'
     | '/careers'
+    | '/lawrence-county'
     | '/market-snapshot'
+    | '/mercer-county'
     | '/mortgage-calculator'
     | '/re-class-coupons'
     | '/sell'
+    | '/washington-county'
+    | '/westmoreland-county'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/allegheny-county'
+    | '/armstrong-county'
+    | '/beaver-county'
+    | '/butler-county'
     | '/buy'
     | '/careers'
+    | '/lawrence-county'
     | '/market-snapshot'
+    | '/mercer-county'
     | '/mortgage-calculator'
     | '/re-class-coupons'
     | '/sell'
+    | '/washington-county'
+    | '/westmoreland-county'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/allegheny-county'
+    | '/armstrong-county'
+    | '/beaver-county'
+    | '/butler-county'
     | '/buy'
     | '/careers'
+    | '/lawrence-county'
     | '/market-snapshot'
+    | '/mercer-county'
     | '/mortgage-calculator'
     | '/re-class-coupons'
     | '/sell'
+    | '/washington-county'
+    | '/westmoreland-county'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AlleghenyCountyRoute: typeof AlleghenyCountyRoute
+  ArmstrongCountyRoute: typeof ArmstrongCountyRoute
+  BeaverCountyRoute: typeof BeaverCountyRoute
+  ButlerCountyRoute: typeof ButlerCountyRoute
   BuyRoute: typeof BuyRoute
   CareersRoute: typeof CareersRoute
+  LawrenceCountyRoute: typeof LawrenceCountyRoute
   MarketSnapshotRoute: typeof MarketSnapshotRoute
+  MercerCountyRoute: typeof MercerCountyRoute
   MortgageCalculatorRoute: typeof MortgageCalculatorRoute
   ReClassCouponsRoute: typeof ReClassCouponsRoute
   SellRoute: typeof SellRoute
+  WashingtonCountyRoute: typeof WashingtonCountyRoute
+  WestmorelandCountyRoute: typeof WestmorelandCountyRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,6 +254,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/allegheny-county': {
+      id: '/allegheny-county'
+      path: '/allegheny-county'
+      fullPath: '/allegheny-county'
+      preLoaderRoute: typeof AlleghenyCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/armstrong-county': {
+      id: '/armstrong-county'
+      path: '/armstrong-county'
+      fullPath: '/armstrong-county'
+      preLoaderRoute: typeof ArmstrongCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beaver-county': {
+      id: '/beaver-county'
+      path: '/beaver-county'
+      fullPath: '/beaver-county'
+      preLoaderRoute: typeof BeaverCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/butler-county': {
+      id: '/butler-county'
+      path: '/butler-county'
+      fullPath: '/butler-county'
+      preLoaderRoute: typeof ButlerCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/buy': {
       id: '/buy'
       path: '/buy'
@@ -164,11 +296,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lawrence-county': {
+      id: '/lawrence-county'
+      path: '/lawrence-county'
+      fullPath: '/lawrence-county'
+      preLoaderRoute: typeof LawrenceCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/market-snapshot': {
       id: '/market-snapshot'
       path: '/market-snapshot'
       fullPath: '/market-snapshot'
       preLoaderRoute: typeof MarketSnapshotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mercer-county': {
+      id: '/mercer-county'
+      path: '/mercer-county'
+      fullPath: '/mercer-county'
+      preLoaderRoute: typeof MercerCountyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mortgage-calculator': {
@@ -192,18 +338,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SellRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/washington-county': {
+      id: '/washington-county'
+      path: '/washington-county'
+      fullPath: '/washington-county'
+      preLoaderRoute: typeof WashingtonCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/westmoreland-county': {
+      id: '/westmoreland-county'
+      path: '/westmoreland-county'
+      fullPath: '/westmoreland-county'
+      preLoaderRoute: typeof WestmorelandCountyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AlleghenyCountyRoute: AlleghenyCountyRoute,
+  ArmstrongCountyRoute: ArmstrongCountyRoute,
+  BeaverCountyRoute: BeaverCountyRoute,
+  ButlerCountyRoute: ButlerCountyRoute,
   BuyRoute: BuyRoute,
   CareersRoute: CareersRoute,
+  LawrenceCountyRoute: LawrenceCountyRoute,
   MarketSnapshotRoute: MarketSnapshotRoute,
+  MercerCountyRoute: MercerCountyRoute,
   MortgageCalculatorRoute: MortgageCalculatorRoute,
   ReClassCouponsRoute: ReClassCouponsRoute,
   SellRoute: SellRoute,
+  WashingtonCountyRoute: WashingtonCountyRoute,
+  WestmorelandCountyRoute: WestmorelandCountyRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

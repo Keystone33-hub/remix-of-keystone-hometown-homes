@@ -55,7 +55,13 @@ export function SiteFooter() {
           </div>
           <div>
             <h2>Counties we serve</h2>
-            <p>{counties.join(", ")}</p>
+            <ul className="footer-counties">
+              {counties.map((c) => (
+                <li key={c}>
+                  <a href={`/${c.toLowerCase()}-county`}>{c} County</a>
+                </li>
+              ))}
+            </ul>
             <p>Stacey Kovaly, Broker/Owner</p>
           </div>
         </div>

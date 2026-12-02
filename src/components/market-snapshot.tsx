@@ -28,9 +28,24 @@ export function CountyGrid() {
             <Metric label="Homes sold" value={c.homesSold} />
             <Metric label="Avg. days on market" value={c.daysOnMarket} />
           </ul>
+          <a className="county-link" href={`/${c.name.toLowerCase()}-county`}>
+            {c.name} County guide &rarr;
+          </a>
         </article>
       ))}
     </div>
+  );
+}
+
+/** The three monthly figures for one county, used on the county guide pages. */
+export function CountyMetrics({ county }: { county: string }) {
+  const c = MARKET_DATA.counties.find((x) => x.name === county);
+  return (
+    <ul className="metric-list">
+      <Metric label="Median sale price" value={c?.medianPrice ?? ""} />
+      <Metric label="Homes sold" value={c?.homesSold ?? ""} />
+      <Metric label="Avg. days on market" value={c?.daysOnMarket ?? ""} />
+    </ul>
   );
 }
 

@@ -22,12 +22,20 @@ export const Route = createFileRoute("/")({
 function Page() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero hero-home" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
           <div>
             <p className="eyebrow">Keystone Signature Realty &middot; Valencia, PA</p>
-            <h1 id="hero-title">
-              Western Pennsylvania real estate, guided by a broker who lives here.
+            <h1 id="hero-title" className="split-lines">
+              <span className="line">
+                <span>Western Pennsylvania</span>
+              </span>{" "}
+              <span className="line">
+                <span>real estate, guided by</span>
+              </span>{" "}
+              <span className="line">
+                <span>a broker who lives here.</span>
+              </span>
             </h1>
             <p className="hero-tagline">Bigger is not always better.</p>
             <p className="lead">
@@ -50,6 +58,11 @@ function Page() {
               </a>
             </p>
           </div>
+          <svg className="hero-keystone" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M8 8 H232 L196 252 H44 Z" />
+            <path pathLength="1" d="M30 26 H210 L180 234 H60 Z" />
+            <path pathLength="1" d="M92 8 L104 252 M148 8 L136 252" />
+          </svg>
           <Img
             className="hero-logo"
             src="images/keystone-logo.jpg"
@@ -70,12 +83,8 @@ function Page() {
           </div>
           <div className="grid grid-3">
             <a className="card card-accent path-card" href="/buy">
-              <span className="icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 11l9-7 9 7" />
-                  <path d="M5 10v10h14V10" />
-                  <path d="M10 20v-6h4v6" />
-                </svg>
+              <span className="num" aria-hidden="true">
+                01
               </span>
               <h3>Buy</h3>
               <p>
@@ -85,11 +94,8 @@ function Page() {
               <span className="more">Start my home search &rarr;</span>
             </a>
             <a className="card card-accent path-card" href="/sell">
-              <span className="icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 12l-8 8-9-9V3h8z" />
-                  <circle cx="7.5" cy="7.5" r="1.5" />
-                </svg>
+              <span className="num" aria-hidden="true">
+                02
               </span>
               <h3>Sell</h3>
               <p>
@@ -99,13 +105,8 @@ function Page() {
               <span className="more">What's my home worth? &rarr;</span>
             </a>
             <a className="card card-accent path-card" href="/buy#investors">
-              <span className="icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 17l4-4" />
-                  <path d="M3 21v-4h4l2-2" />
-                  <circle cx="15" cy="9" r="6" />
-                  <path d="M15 7v4M13 9h4" />
-                </svg>
+              <span className="num" aria-hidden="true">
+                03
               </span>
               <h3>Invest</h3>
               <p>
@@ -131,21 +132,36 @@ function Page() {
           </div>
           <div className="why-grid">
             <div className="why-item">
-              <div className="big grad-text">26+ years</div>
+              <div className="big grad-text">
+                <span className="count" data-to="26">
+                  26
+                </span>
+                + years
+              </div>
               <h3>Licensed Realtor</h3>
               <p>
                 Stacey has helped Western PA families buy and sell homes for more than 26 years.
               </p>
             </div>
             <div className="why-item">
-              <div className="big grad-text">Since 2011</div>
+              <div className="big grad-text">
+                Since{" "}
+                <span className="count" data-to="2011" data-from="1985">
+                  2011
+                </span>
+              </div>
               <h3>Licensed broker</h3>
               <p>
                 She earned her broker's license in 2011 and now leads Keystone Signature Realty.
               </p>
             </div>
             <div className="why-item">
-              <div className="big grad-text">26+ years</div>
+              <div className="big grad-text">
+                <span className="count" data-to="26">
+                  26
+                </span>
+                + years
+              </div>
               <h3>Pine-Richland resident</h3>
               <p>
                 She lives here, works here and raised her family here. She doesn't just sell
@@ -164,21 +180,88 @@ function Page() {
         </div>
       </section>
 
-      <section className="section-sm bg-cream" aria-labelledby="counties-title">
-        <div className="wrap center">
-          <p className="eyebrow">Where we work</p>
-          <h2 id="counties-title">Proudly serving eight Western PA counties</h2>
-          <hr className="divider" />
-          <ul className="tags center" aria-label="Counties we serve">
-            <li className="tag">Allegheny</li>
-            <li className="tag">Butler</li>
-            <li className="tag">Beaver</li>
-            <li className="tag">Westmoreland</li>
-            <li className="tag">Washington</li>
-            <li className="tag">Mercer</li>
-            <li className="tag">Lawrence</li>
-            <li className="tag">Armstrong</li>
-          </ul>
+      <section className="section-sm bg-cream counties-band" aria-labelledby="counties-title">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Where we work</p>
+            <h2 id="counties-title">Proudly serving eight Western PA counties</h2>
+            <p className="lead">
+              Local knowledge in every one of them. Pick a county for a quick guide to living,
+              buying and selling there.
+            </p>
+          </div>
+        </div>
+        <div className="marquee">
+          <div className="marquee-track">
+            <ul aria-label="Counties we serve">
+              <li>
+                <a href="/allegheny-county">Allegheny</a>
+              </li>
+              <li>
+                <a href="/butler-county">Butler</a>
+              </li>
+              <li>
+                <a href="/beaver-county">Beaver</a>
+              </li>
+              <li>
+                <a href="/westmoreland-county">Westmoreland</a>
+              </li>
+              <li>
+                <a href="/washington-county">Washington</a>
+              </li>
+              <li>
+                <a href="/mercer-county">Mercer</a>
+              </li>
+              <li>
+                <a href="/lawrence-county">Lawrence</a>
+              </li>
+              <li>
+                <a href="/armstrong-county">Armstrong</a>
+              </li>
+            </ul>
+            <ul aria-hidden="true">
+              <li>
+                <a href="/allegheny-county" tabIndex={-1}>
+                  Allegheny
+                </a>
+              </li>
+              <li>
+                <a href="/butler-county" tabIndex={-1}>
+                  Butler
+                </a>
+              </li>
+              <li>
+                <a href="/beaver-county" tabIndex={-1}>
+                  Beaver
+                </a>
+              </li>
+              <li>
+                <a href="/westmoreland-county" tabIndex={-1}>
+                  Westmoreland
+                </a>
+              </li>
+              <li>
+                <a href="/washington-county" tabIndex={-1}>
+                  Washington
+                </a>
+              </li>
+              <li>
+                <a href="/mercer-county" tabIndex={-1}>
+                  Mercer
+                </a>
+              </li>
+              <li>
+                <a href="/lawrence-county" tabIndex={-1}>
+                  Lawrence
+                </a>
+              </li>
+              <li>
+                <a href="/armstrong-county" tabIndex={-1}>
+                  Armstrong
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 

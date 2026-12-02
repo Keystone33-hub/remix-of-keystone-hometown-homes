@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -15,6 +16,7 @@ import keystoneCss from "../keystone.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site-header";
 import { SiteFooter } from "../components/site-footer";
+import { initMotion } from "../lib/motion";
 
 function NotFoundComponent() {
   return (
@@ -112,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap",
       },
     ],
   }),
@@ -139,6 +141,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useInternalLinkNavigation();
+  useScrollReveal();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -173,4 +176,22 @@ function useInternalLinkNavigation() {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, [router]);
+}
+
+/**
+ * Page motion (header hide/show, reveals, parallax, count-ups). Re-runs on each
+ * page change, after hydration has finished so no server markup is touched early.
+ */
+function useScrollReveal() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    let cleanup: (() => void) | undefined;
+    const timer = window.setTimeout(() => {
+      cleanup = initMotion();
+    }, 400);
+    return () => {
+      window.clearTimeout(timer);
+      cleanup?.();
+    };
+  }, [pathname]);
 }
