@@ -51,12 +51,6 @@ function Page() {
                 Start My Home Search
               </a>
             </div>
-            <p className="hero-meta">
-              Call or text Stacey directly:{" "}
-              <a href="tel:+14124800393">
-                <strong>412-480-0393</strong>
-              </a>
-            </p>
           </div>
           <svg className="hero-keystone" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
             <path pathLength="1" d="M8 8 H232 L196 252 H44 Z" />
