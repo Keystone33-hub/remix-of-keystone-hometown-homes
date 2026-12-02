@@ -920,3 +920,12 @@ h2 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.05; }
 .community-card p { color: var(--muted); font-family: var(--font-display); font-style: italic; font-size: 1.2rem; line-height: 1.4; }
 .community-seat { font-family: var(--font-label); font-weight: 600; font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze-text); }
 .community-card .more { margin-top: auto; padding-top: 18px; font-family: var(--font-label); font-weight: 600; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--bronze-text); }
+
+/* ---------- Team photographs ----------
+   The team photos are taller than they are wide, so the bands use a 3:2 frame
+   (never taller than most of the screen) and each photo is framed on the faces. */
+.team-banner img { aspect-ratio: 3 / 2; max-height: 86vh; }
+.team-banner img[src*="team-fireplace"] { object-position: center 38%; }
+.team-banner img[src*="team-table"] { object-position: center 30%; }
+.photo-frame img[src*="team-kitchen"] { object-position: center 42%; }
+@media (max-width: 700px) { .team-banner img { aspect-ratio: 4 / 3; } }

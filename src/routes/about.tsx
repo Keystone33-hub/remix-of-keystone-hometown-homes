@@ -38,8 +38,8 @@ function Page() {
             <Img
               src="images/team-table.jpg"
               alt="The Keystone Signature Realty team seated together around a table"
-              width={1600}
-              height={686}
+              width={1206}
+              height={1452}
             />
           </div>
         </div>

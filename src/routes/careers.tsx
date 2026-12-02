@@ -131,8 +131,8 @@ function Page() {
             <Img
               src="images/team-kitchen.jpg"
               alt="Keystone Signature Realty agents gathered in a kitchen"
-              width={1200}
-              height={900}
+              width={1104}
+              height={1600}
               loading="lazy"
             />
           </div>

@@ -281,8 +281,8 @@ function Page() {
             <Img
               src="images/team-fireplace.jpg"
               alt="The Keystone Signature Realty team gathered together by a fireplace"
-              width={1600}
-              height={686}
+              width={1206}
+              height={1230}
               loading="lazy"
             />
           </div>
