@@ -14,16 +14,20 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AlleghenyCountyRouteImport } from './routes/allegheny-county'
 import { Route as ArmstrongCountyRouteImport } from './routes/armstrong-county'
 import { Route as BeaverCountyRouteImport } from './routes/beaver-county'
+import { Route as BrianVersettiRouteImport } from './routes/brian-versetti'
 import { Route as ButlerCountyRouteImport } from './routes/butler-county'
 import { Route as BuyRouteImport } from './routes/buy'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CommunitiesRouteImport } from './routes/communities'
+import { Route as DebraMonteleoneRouteImport } from './routes/debra-monteleone'
+import { Route as JordanJenkinsRouteImport } from './routes/jordan-jenkins'
 import { Route as LawrenceCountyRouteImport } from './routes/lawrence-county'
 import { Route as MarketSnapshotRouteImport } from './routes/market-snapshot'
 import { Route as MercerCountyRouteImport } from './routes/mercer-county'
 import { Route as MortgageCalculatorRouteImport } from './routes/mortgage-calculator'
 import { Route as ReClassCouponsRouteImport } from './routes/re-class-coupons'
 import { Route as SellRouteImport } from './routes/sell'
+import { Route as StaceyKovalyRouteImport } from './routes/stacey-kovaly'
 import { Route as WashingtonCountyRouteImport } from './routes/washington-county'
 import { Route as WestmorelandCountyRouteImport } from './routes/westmoreland-county'
 
@@ -52,6 +56,11 @@ const BeaverCountyRoute = BeaverCountyRouteImport.update({
   path: '/beaver-county',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrianVersettiRoute = BrianVersettiRouteImport.update({
+  id: '/brian-versetti',
+  path: '/brian-versetti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ButlerCountyRoute = ButlerCountyRouteImport.update({
   id: '/butler-county',
   path: '/butler-county',
@@ -70,6 +79,16 @@ const CareersRoute = CareersRouteImport.update({
 const CommunitiesRoute = CommunitiesRouteImport.update({
   id: '/communities',
   path: '/communities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DebraMonteleoneRoute = DebraMonteleoneRouteImport.update({
+  id: '/debra-monteleone',
+  path: '/debra-monteleone',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JordanJenkinsRoute = JordanJenkinsRouteImport.update({
+  id: '/jordan-jenkins',
+  path: '/jordan-jenkins',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LawrenceCountyRoute = LawrenceCountyRouteImport.update({
@@ -102,6 +121,11 @@ const SellRoute = SellRouteImport.update({
   path: '/sell',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaceyKovalyRoute = StaceyKovalyRouteImport.update({
+  id: '/stacey-kovaly',
+  path: '/stacey-kovaly',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WashingtonCountyRoute = WashingtonCountyRouteImport.update({
   id: '/washington-county',
   path: '/washington-county',
@@ -119,16 +143,20 @@ export interface FileRoutesByFullPath {
   '/allegheny-county': typeof AlleghenyCountyRoute
   '/armstrong-county': typeof ArmstrongCountyRoute
   '/beaver-county': typeof BeaverCountyRoute
+  '/brian-versetti': typeof BrianVersettiRoute
   '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
   '/communities': typeof CommunitiesRoute
+  '/debra-monteleone': typeof DebraMonteleoneRoute
+  '/jordan-jenkins': typeof JordanJenkinsRoute
   '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
+  '/stacey-kovaly': typeof StaceyKovalyRoute
   '/washington-county': typeof WashingtonCountyRoute
   '/westmoreland-county': typeof WestmorelandCountyRoute
 }
@@ -138,16 +166,20 @@ export interface FileRoutesByTo {
   '/allegheny-county': typeof AlleghenyCountyRoute
   '/armstrong-county': typeof ArmstrongCountyRoute
   '/beaver-county': typeof BeaverCountyRoute
+  '/brian-versetti': typeof BrianVersettiRoute
   '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
   '/communities': typeof CommunitiesRoute
+  '/debra-monteleone': typeof DebraMonteleoneRoute
+  '/jordan-jenkins': typeof JordanJenkinsRoute
   '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
+  '/stacey-kovaly': typeof StaceyKovalyRoute
   '/washington-county': typeof WashingtonCountyRoute
   '/westmoreland-county': typeof WestmorelandCountyRoute
 }
@@ -158,16 +190,20 @@ export interface FileRoutesById {
   '/allegheny-county': typeof AlleghenyCountyRoute
   '/armstrong-county': typeof ArmstrongCountyRoute
   '/beaver-county': typeof BeaverCountyRoute
+  '/brian-versetti': typeof BrianVersettiRoute
   '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
   '/communities': typeof CommunitiesRoute
+  '/debra-monteleone': typeof DebraMonteleoneRoute
+  '/jordan-jenkins': typeof JordanJenkinsRoute
   '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
+  '/stacey-kovaly': typeof StaceyKovalyRoute
   '/washington-county': typeof WashingtonCountyRoute
   '/westmoreland-county': typeof WestmorelandCountyRoute
 }
@@ -179,16 +215,20 @@ export interface FileRouteTypes {
     | '/allegheny-county'
     | '/armstrong-county'
     | '/beaver-county'
+    | '/brian-versetti'
     | '/butler-county'
     | '/buy'
     | '/careers'
     | '/communities'
+    | '/debra-monteleone'
+    | '/jordan-jenkins'
     | '/lawrence-county'
     | '/market-snapshot'
     | '/mercer-county'
     | '/mortgage-calculator'
     | '/re-class-coupons'
     | '/sell'
+    | '/stacey-kovaly'
     | '/washington-county'
     | '/westmoreland-county'
   fileRoutesByTo: FileRoutesByTo
@@ -198,16 +238,20 @@ export interface FileRouteTypes {
     | '/allegheny-county'
     | '/armstrong-county'
     | '/beaver-county'
+    | '/brian-versetti'
     | '/butler-county'
     | '/buy'
     | '/careers'
     | '/communities'
+    | '/debra-monteleone'
+    | '/jordan-jenkins'
     | '/lawrence-county'
     | '/market-snapshot'
     | '/mercer-county'
     | '/mortgage-calculator'
     | '/re-class-coupons'
     | '/sell'
+    | '/stacey-kovaly'
     | '/washington-county'
     | '/westmoreland-county'
   id:
@@ -217,16 +261,20 @@ export interface FileRouteTypes {
     | '/allegheny-county'
     | '/armstrong-county'
     | '/beaver-county'
+    | '/brian-versetti'
     | '/butler-county'
     | '/buy'
     | '/careers'
     | '/communities'
+    | '/debra-monteleone'
+    | '/jordan-jenkins'
     | '/lawrence-county'
     | '/market-snapshot'
     | '/mercer-county'
     | '/mortgage-calculator'
     | '/re-class-coupons'
     | '/sell'
+    | '/stacey-kovaly'
     | '/washington-county'
     | '/westmoreland-county'
   fileRoutesById: FileRoutesById
@@ -237,16 +285,20 @@ export interface RootRouteChildren {
   AlleghenyCountyRoute: typeof AlleghenyCountyRoute
   ArmstrongCountyRoute: typeof ArmstrongCountyRoute
   BeaverCountyRoute: typeof BeaverCountyRoute
+  BrianVersettiRoute: typeof BrianVersettiRoute
   ButlerCountyRoute: typeof ButlerCountyRoute
   BuyRoute: typeof BuyRoute
   CareersRoute: typeof CareersRoute
   CommunitiesRoute: typeof CommunitiesRoute
+  DebraMonteleoneRoute: typeof DebraMonteleoneRoute
+  JordanJenkinsRoute: typeof JordanJenkinsRoute
   LawrenceCountyRoute: typeof LawrenceCountyRoute
   MarketSnapshotRoute: typeof MarketSnapshotRoute
   MercerCountyRoute: typeof MercerCountyRoute
   MortgageCalculatorRoute: typeof MortgageCalculatorRoute
   ReClassCouponsRoute: typeof ReClassCouponsRoute
   SellRoute: typeof SellRoute
+  StaceyKovalyRoute: typeof StaceyKovalyRoute
   WashingtonCountyRoute: typeof WashingtonCountyRoute
   WestmorelandCountyRoute: typeof WestmorelandCountyRoute
 }
@@ -288,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BeaverCountyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brian-versetti': {
+      id: '/brian-versetti'
+      path: '/brian-versetti'
+      fullPath: '/brian-versetti'
+      preLoaderRoute: typeof BrianVersettiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/butler-county': {
       id: '/butler-county'
       path: '/butler-county'
@@ -314,6 +373,20 @@ declare module '@tanstack/react-router' {
       path: '/communities'
       fullPath: '/communities'
       preLoaderRoute: typeof CommunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/debra-monteleone': {
+      id: '/debra-monteleone'
+      path: '/debra-monteleone'
+      fullPath: '/debra-monteleone'
+      preLoaderRoute: typeof DebraMonteleoneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jordan-jenkins': {
+      id: '/jordan-jenkins'
+      path: '/jordan-jenkins'
+      fullPath: '/jordan-jenkins'
+      preLoaderRoute: typeof JordanJenkinsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lawrence-county': {
@@ -358,6 +431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SellRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stacey-kovaly': {
+      id: '/stacey-kovaly'
+      path: '/stacey-kovaly'
+      fullPath: '/stacey-kovaly'
+      preLoaderRoute: typeof StaceyKovalyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/washington-county': {
       id: '/washington-county'
       path: '/washington-county'
@@ -381,16 +461,20 @@ const rootRouteChildren: RootRouteChildren = {
   AlleghenyCountyRoute: AlleghenyCountyRoute,
   ArmstrongCountyRoute: ArmstrongCountyRoute,
   BeaverCountyRoute: BeaverCountyRoute,
+  BrianVersettiRoute: BrianVersettiRoute,
   ButlerCountyRoute: ButlerCountyRoute,
   BuyRoute: BuyRoute,
   CareersRoute: CareersRoute,
   CommunitiesRoute: CommunitiesRoute,
+  DebraMonteleoneRoute: DebraMonteleoneRoute,
+  JordanJenkinsRoute: JordanJenkinsRoute,
   LawrenceCountyRoute: LawrenceCountyRoute,
   MarketSnapshotRoute: MarketSnapshotRoute,
   MercerCountyRoute: MercerCountyRoute,
   MortgageCalculatorRoute: MortgageCalculatorRoute,
   ReClassCouponsRoute: ReClassCouponsRoute,
   SellRoute: SellRoute,
+  StaceyKovalyRoute: StaceyKovalyRoute,
   WashingtonCountyRoute: WashingtonCountyRoute,
   WestmorelandCountyRoute: WestmorelandCountyRoute,
 }

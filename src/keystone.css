@@ -929,3 +929,14 @@ h2 { font-size: clamp(2.3rem, 4.4vw, 3.7rem); line-height: 1.05; }
 .team-banner img[src*="team-table"] { object-position: center 30%; }
 .photo-frame img[src*="team-kitchen"] { object-position: center 42%; }
 @media (max-width: 700px) { .team-banner img { aspect-ratio: 4 / 3; } }
+
+/* ---------- Agent cards link to each agent's bio page ---------- */
+.agent-photo-link { display: block; }
+.agent-card h3 a { color: inherit; text-decoration: none; background-image: linear-gradient(var(--gold), var(--gold)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .5s var(--ease); }
+.agent-card:hover h3 a, .agent-card h3 a:focus-visible { background-size: 100% 1px; }
+.agent-more {
+  margin: 20px 26px 0; align-self: flex-start; font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 4px;
+}
+.agent-more span[aria-hidden] { display: inline-block; transition: transform .4s var(--ease); }
+.agent-card:hover .agent-more span[aria-hidden] { transform: translateX(4px); }
