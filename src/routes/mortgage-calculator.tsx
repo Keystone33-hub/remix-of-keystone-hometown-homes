@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MortgageCalculator } from "@/components/mortgage-calculator";
 
 const title = "Mortgage Calculator | Keystone Signature Realty";
-const description = "Estimate your monthly mortgage payment, including property taxes, homeowners insurance and HOA dues, with Keystone Signature Realty's free calculator.";
+const description =
+  "Estimate your monthly mortgage payment, including property taxes, homeowners insurance and HOA dues, with Keystone Signature Realty's free calculator.";
 
 export const Route = createFileRoute("/mortgage-calculator")({
   head: () => ({
@@ -20,19 +21,22 @@ export const Route = createFileRoute("/mortgage-calculator")({
 function Page() {
   return (
     <>
-    <section className="hero page-hero solo" aria-labelledby="mc-title">
-      <div className="wrap">
-        <p className="eyebrow">Plan your budget</p>
-        <h1 id="mc-title">Mortgage calculator</h1>
-        <p className="lead">Enter a home price and interest rate to estimate your monthly payment, including taxes, insurance and HOA dues. Results update as you type.</p>
-      </div>
-    </section>
+      <section className="hero page-hero solo" aria-labelledby="mc-title">
+        <div className="wrap">
+          <p className="eyebrow">Plan your budget</p>
+          <h1 id="mc-title">Mortgage calculator</h1>
+          <p className="lead">
+            Enter a home price and interest rate to estimate your monthly payment, including taxes,
+            insurance and HOA dues. Results update as you type.
+          </p>
+        </div>
+      </section>
 
-    <section className="section bg-cream" aria-label="Calculator">
-      <div className="wrap">
-        <MortgageCalculator />
-      </div>
-    </section>
+      <section className="section bg-cream" aria-label="Calculator">
+        <div className="wrap">
+          <MortgageCalculator />
+        </div>
+      </section>
     </>
   );
 }

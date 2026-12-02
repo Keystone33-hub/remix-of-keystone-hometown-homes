@@ -7,6 +7,7 @@ export const navLinks = [
   { to: "/re-class-coupons", label: "RE Class Coupons" },
   { to: "/mortgage-calculator", label: "Mortgage Calculator" },
   { to: "/market-snapshot", label: "Market Snapshot" },
+  { to: "/communities", label: "Communities" },
 ] as const;
 
 /** Main menu: About first, sub-pages tucked under their parent. */
@@ -21,6 +22,7 @@ export const menu: { to: string; label: string; sub?: { to: string; label: strin
     ],
   },
   { to: "/sell", label: "Sell" },
+  { to: "/communities", label: "Communities" },
   { to: "/market-snapshot", label: "Market Snapshot" },
   {
     to: "/careers",

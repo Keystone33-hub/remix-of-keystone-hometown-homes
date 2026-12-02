@@ -17,6 +17,7 @@ import { Route as BeaverCountyRouteImport } from './routes/beaver-county'
 import { Route as ButlerCountyRouteImport } from './routes/butler-county'
 import { Route as BuyRouteImport } from './routes/buy'
 import { Route as CareersRouteImport } from './routes/careers'
+import { Route as CommunitiesRouteImport } from './routes/communities'
 import { Route as LawrenceCountyRouteImport } from './routes/lawrence-county'
 import { Route as MarketSnapshotRouteImport } from './routes/market-snapshot'
 import { Route as MercerCountyRouteImport } from './routes/mercer-county'
@@ -64,6 +65,11 @@ const BuyRoute = BuyRouteImport.update({
 const CareersRoute = CareersRouteImport.update({
   id: '/careers',
   path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunitiesRoute = CommunitiesRouteImport.update({
+  id: '/communities',
+  path: '/communities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LawrenceCountyRoute = LawrenceCountyRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
+  '/communities': typeof CommunitiesRoute
   '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
+  '/communities': typeof CommunitiesRoute
   '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/butler-county': typeof ButlerCountyRoute
   '/buy': typeof BuyRoute
   '/careers': typeof CareersRoute
+  '/communities': typeof CommunitiesRoute
   '/lawrence-county': typeof LawrenceCountyRoute
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/butler-county'
     | '/buy'
     | '/careers'
+    | '/communities'
     | '/lawrence-county'
     | '/market-snapshot'
     | '/mercer-county'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/butler-county'
     | '/buy'
     | '/careers'
+    | '/communities'
     | '/lawrence-county'
     | '/market-snapshot'
     | '/mercer-county'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/butler-county'
     | '/buy'
     | '/careers'
+    | '/communities'
     | '/lawrence-county'
     | '/market-snapshot'
     | '/mercer-county'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   ButlerCountyRoute: typeof ButlerCountyRoute
   BuyRoute: typeof BuyRoute
   CareersRoute: typeof CareersRoute
+  CommunitiesRoute: typeof CommunitiesRoute
   LawrenceCountyRoute: typeof LawrenceCountyRoute
   MarketSnapshotRoute: typeof MarketSnapshotRoute
   MercerCountyRoute: typeof MercerCountyRoute
@@ -294,6 +307,13 @@ declare module '@tanstack/react-router' {
       path: '/careers'
       fullPath: '/careers'
       preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/communities': {
+      id: '/communities'
+      path: '/communities'
+      fullPath: '/communities'
+      preLoaderRoute: typeof CommunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lawrence-county': {
@@ -364,6 +384,7 @@ const rootRouteChildren: RootRouteChildren = {
   ButlerCountyRoute: ButlerCountyRoute,
   BuyRoute: BuyRoute,
   CareersRoute: CareersRoute,
+  CommunitiesRoute: CommunitiesRoute,
   LawrenceCountyRoute: LawrenceCountyRoute,
   MarketSnapshotRoute: MarketSnapshotRoute,
   MercerCountyRoute: MercerCountyRoute,

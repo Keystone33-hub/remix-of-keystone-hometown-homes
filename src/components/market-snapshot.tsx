@@ -49,6 +49,35 @@ export function CountyMetrics({ county }: { county: string }) {
   );
 }
 
+function Cell({ value }: { value: string }) {
+  const v = value.trim();
+  return <td>{v ? v : <span className="soon">Coming soon</span>}</td>;
+}
+
+/** One table row per county, used on the Communities page. */
+export function CountyTableRows() {
+  return (
+    <>
+      {MARKET_DATA.counties.map((c) => (
+        <tr key={c.name}>
+          <th scope="row">{c.name} County</th>
+          <Cell value={c.medianPrice} />
+          <Cell value={c.homesSold} />
+          <Cell value={c.daysOnMarket} />
+          <td>
+            <a href={`/${c.name.toLowerCase()}-county`}>Explore &rarr;</a>
+          </td>
+        </tr>
+      ))}
+    </>
+  );
+}
+
+export function CountyTableMonth() {
+  const month = MARKET_DATA.month.trim();
+  return month ? <>Figures for {month}.</> : null;
+}
+
 export function LastUpdated() {
   return <>{MARKET_DATA.lastUpdated.trim() || "Coming soon"}</>;
 }
