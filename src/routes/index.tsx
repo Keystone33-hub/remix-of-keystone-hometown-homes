@@ -51,12 +51,6 @@ function Page() {
                 Start My Home Search
               </a>
             </div>
-            <p className="hero-meta">
-              Call or text Stacey directly:{" "}
-              <a href="tel:+14124800393">
-                <strong>412-480-0393</strong>
-              </a>
-            </p>
           </div>
           <Img
             className="hero-logo"
