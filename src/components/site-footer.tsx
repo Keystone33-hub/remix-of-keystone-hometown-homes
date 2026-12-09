@@ -72,7 +72,7 @@ export function SiteFooter() {
           <p>
             &copy; {new Date().getFullYear()} Keystone Signature Realty LLC. All rights reserved.
           </p>
-          <p>PA License RM426281 / RB070327</p>
+          <p>Stacey Kovaly PA License RM426281 &middot; Brokerage License RB070327</p>
           <p>Equal Housing Opportunity</p>
           <p><Link to="/privacy">Privacy Policy</Link></p>
         </div>
