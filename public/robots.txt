@@ -28,3 +28,5 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /
+
+Sitemap: https://keystonesignaturerealty.com/sitemap.xml

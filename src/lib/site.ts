@@ -1,5 +1,5 @@
 // Owner: set this to the real published domain, with no trailing slash.
-export const SITE_URL: string = "";
+export const SITE_URL: string = "https://keystonesignaturerealty.com";
 
 export function siteHead(path: string, baseUrl = SITE_URL) {
   const url = baseUrl ? `${baseUrl}${path}` : "";
