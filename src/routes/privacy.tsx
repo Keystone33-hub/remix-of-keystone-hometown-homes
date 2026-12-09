@@ -33,14 +33,14 @@ function PrivacyPage() {
     <section className="section"><div className="wrap">
       <h2>Information you send us</h2>
       <p>Our contact forms collect your name, phone number when requested, email, message, the page you came from, and the other answers you provide about your inquiry. We use this information to reply to you. It is stored privately in the site's database. We do not sell it.</p>
-      <p>If we configure an additional lead-forwarding service, forms also send your inquiry to that service to help us respond. Additional forwarding is not currently configured.</p>
+      <p>If we use a customer-management or lead-forwarding service, your inquiry is also sent to that service so we can respond to you.</p>
+      <p>To ask us to correct or delete the information you sent, call or email us using the details below.</p>
       <h2>Google Fonts</h2>
       <p>This site loads fonts from Google. Your browser requests the font files from Google, which receives those requests. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's privacy policy</a> describes how Google handles information.</p>
       <h2>Visitor statistics</h2>
       <p>On our published site, Lovable collects visitor statistics for us. Its analytics uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify visitors. <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">Lovable's privacy policy</a> explains how it handles this data.</p>
       <p>It records pages visited, where visitors came from, country, browser, operating system and device type, time on the site, page loading speed, errors, and clicks on buttons and links. Detailed data is kept for 90 days and daily summaries for a year.</p>
-      <p>We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal.</p>
-      <p>We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.</p>
+      <p>Click tracking is turned off if your browser sends a Global Privacy Control signal. Basic visit statistics are counted for every visitor.</p>
       <h2>Hosting cookie</h2>
       <p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p>
       <h2>Contact us</h2>
