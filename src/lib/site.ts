@@ -1,6 +1,9 @@
 // Owner: set this to the real published domain, with no trailing slash.
 export const SITE_URL: string = "https://keystonesignaturerealty.com";
 
+// Home search (HouseJet). Opens in a new tab; HouseJet keeps its own search leads.
+export const HOME_SEARCH_URL = "https://staceykovaly.housejet.com/search";
+
 export function siteHead(path: string, baseUrl = SITE_URL) {
   const url = baseUrl ? `${baseUrl}${path}` : "";
   return {

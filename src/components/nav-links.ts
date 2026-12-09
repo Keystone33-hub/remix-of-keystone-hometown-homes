@@ -39,9 +39,9 @@ export const menu: { to: string; label: string; sub?: { to: string; label: strin
  * Until then the icons show as placeholders and aren't clickable.
  */
 export const socials = [
-  { name: "Facebook", url: "" },
-  { name: "Instagram", url: "" },
-  { name: "LinkedIn", url: "" },
+  { name: "Facebook", url: "https://www.facebook.com/HelpingYouBuildYourDreamsOneHomeAtATime" },
+  { name: "Instagram", url: "https://www.instagram.com/keystonesignaturerealty" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/stacey-kovaly-204109402" },
   { name: "YouTube", url: "" },
 ] as const;
 

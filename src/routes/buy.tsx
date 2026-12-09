@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { siteHead } from "@/lib/site";
+import { HOME_SEARCH_URL, siteHead } from "@/lib/site";
 import { LeadForm } from "@/components/lead-form";
 
 const title = "Buy a Home in Western PA | Keystone Signature Realty";
@@ -153,19 +153,17 @@ function Page() {
 
       <section className="section-sm bg-cream" aria-labelledby="idx-title">
         <div className="wrap">
-          {/* ==============================================================
-             IDX HOME SEARCH: paste your IDX / MLS search code here,
-             replacing the placeholder box below.
-             ============================================================== */}
           <div className="placeholder-box" id="home-search">
-            <span className="placeholder-label">Coming soon</span>
-            <h2 id="idx-title">Home search coming soon</h2>
+            <h2 id="idx-title">Search Western PA homes</h2>
             <p className="muted">
-              Soon you'll be able to search every Western PA listing right here. In the meantime,
-              tell us what you're looking for and we'll send you homes that fit.
+              Browse current listings on our home search, then tell us what you're looking for and
+              we'll send you homes that fit.
             </p>
             <div className="btn-row" style={{ justifyContent: "center" }}>
-              <a className="btn btn-primary" href="#buy-form">
+              <a className="btn btn-primary" href={HOME_SEARCH_URL} target="_blank" rel="noopener">
+                Search Homes Now<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <a className="btn btn-dark" href="#buy-form">
                 Send Me Homes
               </a>
               <a className="btn btn-dark" href="/mortgage-calculator">
