@@ -4,7 +4,6 @@ export const navLinks = [
   { to: "/sell", label: "Sell" },
   { to: "/about", label: "About" },
   { to: "/careers", label: "Careers" },
-  { to: "/re-class-coupons", label: "RE Class Coupons" },
   { to: "/mortgage-calculator", label: "Mortgage Calculator" },
   { to: "/market-snapshot", label: "Market Snapshot" },
   { to: "/communities", label: "Communities" },
@@ -24,14 +23,7 @@ export const menu: { to: string; label: string; sub?: { to: string; label: strin
   { to: "/sell", label: "Sell" },
   { to: "/communities", label: "Communities" },
   { to: "/market-snapshot", label: "Market Snapshot" },
-  {
-    to: "/careers",
-    label: "Careers",
-    sub: [
-      { to: "/careers", label: "Join our team" },
-      { to: "/re-class-coupons", label: "RE class coupons" },
-    ],
-  },
+  { to: "/careers", label: "Careers" },
 ];
 
 /**
