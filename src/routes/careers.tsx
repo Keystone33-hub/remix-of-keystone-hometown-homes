@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { Img } from "@/components/img";
 import { LeadForm } from "@/components/lead-form";
 
@@ -8,7 +9,10 @@ const description =
 
 export const Route = createFileRoute("/careers")({
   head: () => ({
+    links: siteHead("/careers").links,
     meta: [
+      ...siteHead("/careers").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

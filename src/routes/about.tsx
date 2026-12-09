@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { Img } from "@/components/img";
 
 const title = "About Stacey Kovaly & Our Team | Keystone Signature Realty";
@@ -7,7 +8,10 @@ const description =
 
 export const Route = createFileRoute("/about")({
   head: () => ({
+    links: siteHead("/about").links,
     meta: [
+      ...siteHead("/about").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

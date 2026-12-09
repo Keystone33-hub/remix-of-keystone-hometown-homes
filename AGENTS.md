@@ -33,3 +33,5 @@ use the editor.
 - Shared header/footer live in src/components and wrap <Outlet /> in __root.tsx; nav items come from src/components/nav-links.ts so menu and footer stay in sync.
 - Brand colors are tokens (navy, gold, bronze, cream, --gradient-gold) in src/styles.css; use them, never raw hex in components.
 - Contact form submissions are validated with a shared zod schema (src/lib/contact-schema.ts) and inserted server-side into contact_submissions; the table has no anon access so leads stay private.
+- Every LeadForm uses the shared lead schema and server-side insert, preserving page-specific answers in details, so success cannot silently discard an inquiry.
+- Leaf head metadata and build-time static SEO files use src/lib/site.ts; omit domain-dependent URLs until SITE_URL is configured, and derive sitemap paths from content route files to prevent stale domains.

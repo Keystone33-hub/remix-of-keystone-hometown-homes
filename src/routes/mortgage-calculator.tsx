@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { MortgageCalculator } from "@/components/mortgage-calculator";
 
 const title = "Mortgage Calculator | Keystone Signature Realty";
@@ -7,7 +8,10 @@ const description =
 
 export const Route = createFileRoute("/mortgage-calculator")({
   head: () => ({
+    links: siteHead("/mortgage-calculator").links,
     meta: [
+      ...siteHead("/mortgage-calculator").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

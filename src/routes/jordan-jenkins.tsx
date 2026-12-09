@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { Img } from "@/components/img";
 import { LeadForm } from "@/components/lead-form";
 
@@ -8,6 +9,7 @@ const description =
 
 export const Route = createFileRoute("/jordan-jenkins")({
   head: () => ({
+    links: siteHead("/jordan-jenkins").links,
     scripts: [
       {
         type: "application/ld+json",
@@ -65,6 +67,8 @@ export const Route = createFileRoute("/jordan-jenkins")({
       },
     ],
     meta: [
+      ...siteHead("/jordan-jenkins").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

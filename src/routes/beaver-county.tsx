@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { CountyMetrics } from "@/components/market-snapshot";
 import { LeadForm } from "@/components/lead-form";
 
@@ -8,6 +9,7 @@ const description =
 
 export const Route = createFileRoute("/beaver-county")({
   head: () => ({
+    links: siteHead("/beaver-county").links,
     scripts: [
       {
         type: "application/ld+json",
@@ -147,6 +149,8 @@ export const Route = createFileRoute("/beaver-county")({
       },
     ],
     meta: [
+      ...siteHead("/beaver-county").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

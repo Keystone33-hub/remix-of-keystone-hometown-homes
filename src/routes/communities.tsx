@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CountyTableMonth, CountyTableRows } from "@/components/market-snapshot";
+import { siteHead } from "@/lib/site";
+import { CountyTableMonth, CountyTableRows, hasMarketFigures, MarketNotice } from "@/components/market-snapshot";
 import { LeadForm } from "@/components/lead-form";
 
 const title = "Western PA Communities We Serve | Keystone Signature Realty";
@@ -8,6 +9,7 @@ const description =
 
 export const Route = createFileRoute("/communities")({
   head: () => ({
+    links: siteHead("/communities").links,
     scripts: [
       {
         type: "application/ld+json",
@@ -60,6 +62,8 @@ export const Route = createFileRoute("/communities")({
       },
     ],
     meta: [
+      ...siteHead("/communities").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -122,7 +126,7 @@ function Page() {
               Updated monthly by Keystone. <CountyTableMonth />
             </p>
           </div>
-          <div className="table-wrap">
+          {hasMarketFigures() ? <div className="table-wrap">
             <table className="county-table">
               <thead>
                 <tr>
@@ -137,7 +141,7 @@ function Page() {
                 <CountyTableRows />
               </tbody>
             </table>
-          </div>
+          </div> : <MarketNotice />}
         </div>
       </section>
 

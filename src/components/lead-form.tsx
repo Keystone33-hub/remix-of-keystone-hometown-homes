@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContact } from "@/lib/contact.functions";
-import { contactSchema } from "@/lib/contact-schema";
+import { phoneSchema } from "@/lib/contact-schema";
 import { FORM_ENDPOINT, THANK_YOU } from "@/lib/leads";
 
 type Props = {
@@ -20,7 +20,25 @@ const intentMap: Record<string, "buy" | "sell" | "both" | "invest"> = {
   Sell: "sell",
   "Buy and sell": "both",
   Invest: "invest",
+  Buying: "buy",
+  Selling: "sell",
+  "Buying and selling": "both",
+  Investing: "invest",
 };
+
+export function PhoneInput({ id }: { id: string }) {
+  const [error, setError] = useState("");
+  function check(value: string) {
+    const parsed = phoneSchema.safeParse(value);
+    setError(parsed.success ? "" : parsed.error.issues[0]?.message ?? "Please enter a valid phone number");
+  }
+  return <>
+    <input type="tel" id={id} name="phone" autoComplete="tel" required maxLength={30}
+      pattern="[0-9()+.\\s\\-]+" aria-invalid={Boolean(error)} aria-describedby={`${id}-error`}
+      onInput={(e) => check(e.currentTarget.value)} onBlur={(e) => check(e.currentTarget.value)} />
+    <span id={`${id}-error`} className="form-status error" aria-live="polite">{error}</span>
+  </>;
+}
 
 export function LeadForm({ id, source, leadType, submitLabel, title, note, children }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -45,7 +63,7 @@ export function LeadForm({ id, source, leadType, submitLabel, title, note, child
     const form = e.currentTarget;
     setStatus(null);
     const bad = validate(form);
-    if (bad) {
+    if (bad && !(bad instanceof HTMLInputElement && bad.name === "phone")) {
       setStatus({ text: "Please fill in the highlighted fields.", error: true });
       bad.focus();
       return;
@@ -60,20 +78,25 @@ export function LeadForm({ id, source, leadType, submitLabel, title, note, child
 
     setSending(true);
     try {
-      // Home form: keep saving to the project's contact_submissions table.
-      if (source === "Home") {
-        const parsed = contactSchema.safeParse({
-          name: data.get("name") ?? "",
-          phone: data.get("phone") ?? "",
-          email: data.get("email") ?? "",
-          intent: intentMap[String(data.get("intent"))] ?? "buy",
-          message: data.get("message") ?? "",
-        });
-        if (parsed.success) {
-          const res = await saveContact({ data: parsed.data });
-          if (!res.ok && !FORM_ENDPOINT) throw new Error("save failed");
-        }
+      // Always attempt the server-validated insert, on every page. Never skip a
+      // failed validation and then display a success message.
+      let saved = false;
+      try {
+        const res = await saveContact({ data: {
+          name: String(data.get("name") ?? ""),
+          phone: String(data.get("phone") ?? ""),
+          email: String(data.get("email") ?? ""),
+          intent: intentMap[String(data.get("intent"))] ?? (source === "Sell" ? "sell" : "buy"),
+          message: String(data.get("message") ?? ""),
+          source,
+          lead_type: leadType,
+          details: Object.fromEntries(Array.from(data.entries()).filter(([key]) => key !== "website").map(([key, value]) => [key, String(value)])),
+        } });
+        saved = res.ok;
+      } catch {
+        // Optional forwarding can still deliver when saving fails.
       }
+      if (!saved && !FORM_ENDPOINT) throw new Error("save failed");
       // Every form: send to Follow Up Boss (via Zapier, Make, etc.) once FORM_ENDPOINT is set.
       if (FORM_ENDPOINT) {
         const params = new URLSearchParams();

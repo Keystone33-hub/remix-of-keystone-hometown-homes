@@ -17,31 +17,40 @@ export type Database = {
       contact_submissions: {
         Row: {
           created_at: string
+          details: Json | null
           email: string
           id: string
           intent: string
+          lead_type: string | null
           message: string | null
           name: string
           phone: string | null
+          source: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
+          details?: Json | null
           email: string
           id?: string
           intent: string
+          lead_type?: string | null
           message?: string | null
           name: string
           phone?: string | null
+          source?: string | null
         }
         Update: {
           created_at?: string
+          details?: Json | null
           email?: string
           id?: string
           intent?: string
+          lead_type?: string | null
           message?: string | null
           name?: string
           phone?: string | null
+          source?: string | null
         }
         Relationships: []
       }

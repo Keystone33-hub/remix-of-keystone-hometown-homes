@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Img } from "./img";
 import { counties, navLinks } from "./nav-links";
-import { SocialLinks } from "./social-links";
+import { activeSocials, SocialLinks } from "./social-links";
 
 export function SiteFooter() {
   return (
@@ -29,7 +29,7 @@ export function SiteFooter() {
               A small, family-feel brokerage led by a broker who lives here, works here and raised
               her family here.
             </p>
-            <h2 className="mt-3">Follow us</h2>
+            {activeSocials.length > 0 && <h2 className="mt-3">Follow us</h2>}
             <SocialLinks />
           </div>
           <div>
@@ -74,6 +74,7 @@ export function SiteFooter() {
           </p>
           <p>PA License RM426281 / RB070327</p>
           <p>Equal Housing Opportunity</p>
+          <p><Link to="/privacy">Privacy Policy</Link></p>
         </div>
       </div>
     </footer>

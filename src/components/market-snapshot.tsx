@@ -1,5 +1,13 @@
 import { MARKET_DATA } from "@/data/market-data";
 
+export function hasMarketFigures() {
+  return MARKET_DATA.counties.some((county) => [county.medianPrice, county.homesSold, county.daysOnMarket].some((value) => value.trim()));
+}
+
+export function MarketNotice({ contactHref = "#contact" }: { contactHref?: string }) {
+  return <p className="lead">Monthly market figures are coming soon. For a free local market update, call or text Stacey at <a href="tel:+14124800393">412-480-0393</a>. <a href={contactHref}>Request a local market update</a>.</p>;
+}
+
 function Metric({ label, value }: { label: string; value: string }) {
   const v = value.trim();
   return (
@@ -15,6 +23,7 @@ function Metric({ label, value }: { label: string; value: string }) {
 }
 
 export function CountyGrid() {
+  if (!hasMarketFigures()) return <MarketNotice contactHref="#snapshot-form" />;
   const month = MARKET_DATA.month.trim();
   return (
     <div className="grid grid-4">
@@ -39,6 +48,7 @@ export function CountyGrid() {
 
 /** The three monthly figures for one county, used on the county guide pages. */
 export function CountyMetrics({ county }: { county: string }) {
+  if (!hasMarketFigures()) return <MarketNotice />;
   const c = MARKET_DATA.counties.find((x) => x.name === county);
   return (
     <ul className="metric-list">

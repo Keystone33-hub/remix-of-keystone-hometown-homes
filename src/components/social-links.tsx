@@ -25,10 +25,13 @@ const ICONS: Record<string, ReactNode> = {
   ),
 };
 
+export const activeSocials = socials.filter(({ url }) => url.trim());
+
 export function SocialLinks() {
+  if (!activeSocials.length) return null;
   return (
     <ul className="social-links">
-      {socials.map(({ name, url }) => {
+      {activeSocials.map(({ name, url }) => {
         const icon = (
           <svg viewBox="0 0 24 24" aria-hidden="true">
             {ICONS[name]}
@@ -36,8 +39,7 @@ export function SocialLinks() {
         );
         return (
           <li key={name}>
-            {url ? (
-              <a
+            <a
                 href={url}
                 target="_blank"
                 rel="noopener"
@@ -45,16 +47,6 @@ export function SocialLinks() {
               >
                 {icon}
               </a>
-            ) : (
-              <span
-                className="social-soon"
-                role="img"
-                aria-label={`${name} (link coming soon)`}
-                title={`${name}: link coming soon`}
-              >
-                {icon}
-              </span>
-            )}
           </li>
         );
       })}

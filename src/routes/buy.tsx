@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { LeadForm } from "@/components/lead-form";
 
 const title = "Buy a Home in Western PA | Keystone Signature Realty";
@@ -7,7 +8,10 @@ const description =
 
 export const Route = createFileRoute("/buy")({
   head: () => ({
+    links: siteHead("/buy").links,
     meta: [
+      ...siteHead("/buy").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

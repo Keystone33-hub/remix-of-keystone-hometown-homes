@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { Img } from "@/components/img";
-import { LeadForm } from "@/components/lead-form";
+import { counties } from "@/components/nav-links";
+import { LeadForm, PhoneInput } from "@/components/lead-form";
 
 const title = "Keystone Signature Realty | Western PA Real Estate, Valencia PA";
 const description =
@@ -8,7 +10,16 @@ const description =
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: siteHead("/").links,
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org", "@type": ["RealEstateAgent", "LocalBusiness"],
+      name: "Keystone Signature Realty LLC", telephone: "+1-412-480-0393", email: "stacey.kovaly@gmail.com",
+      address: { "@type": "PostalAddress", streetAddress: "1158 Pittsburgh Road, Suite 200", addressLocality: "Valencia", addressRegion: "PA", postalCode: "16059" },
+      areaServed: counties.map((county) => ({ "@type": "AdministrativeArea", name: `${county} County, Pennsylvania` })),
+    }) }],
     meta: [
+      ...siteHead("/").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -367,7 +378,7 @@ function Page() {
                     *
                   </span>
                 </label>
-                <input type="tel" id="hf-phone" name="phone" autoComplete="tel" required />
+                <PhoneInput id="hf-phone" />
               </div>
               <div className="field full">
                 <label htmlFor="hf-email">

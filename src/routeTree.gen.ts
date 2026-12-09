@@ -25,6 +25,7 @@ import { Route as LawrenceCountyRouteImport } from './routes/lawrence-county'
 import { Route as MarketSnapshotRouteImport } from './routes/market-snapshot'
 import { Route as MercerCountyRouteImport } from './routes/mercer-county'
 import { Route as MortgageCalculatorRouteImport } from './routes/mortgage-calculator'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReClassCouponsRouteImport } from './routes/re-class-coupons'
 import { Route as SellRouteImport } from './routes/sell'
 import { Route as StaceyKovalyRouteImport } from './routes/stacey-kovaly'
@@ -111,6 +112,11 @@ const MortgageCalculatorRoute = MortgageCalculatorRouteImport.update({
   path: '/mortgage-calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReClassCouponsRoute = ReClassCouponsRouteImport.update({
   id: '/re-class-coupons',
   path: '/re-class-coupons',
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
+  '/privacy': typeof PrivacyRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
   '/stacey-kovaly': typeof StaceyKovalyRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
+  '/privacy': typeof PrivacyRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
   '/stacey-kovaly': typeof StaceyKovalyRoute
@@ -201,6 +209,7 @@ export interface FileRoutesById {
   '/market-snapshot': typeof MarketSnapshotRoute
   '/mercer-county': typeof MercerCountyRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
+  '/privacy': typeof PrivacyRoute
   '/re-class-coupons': typeof ReClassCouponsRoute
   '/sell': typeof SellRoute
   '/stacey-kovaly': typeof StaceyKovalyRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/market-snapshot'
     | '/mercer-county'
     | '/mortgage-calculator'
+    | '/privacy'
     | '/re-class-coupons'
     | '/sell'
     | '/stacey-kovaly'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
     | '/market-snapshot'
     | '/mercer-county'
     | '/mortgage-calculator'
+    | '/privacy'
     | '/re-class-coupons'
     | '/sell'
     | '/stacey-kovaly'
@@ -272,6 +283,7 @@ export interface FileRouteTypes {
     | '/market-snapshot'
     | '/mercer-county'
     | '/mortgage-calculator'
+    | '/privacy'
     | '/re-class-coupons'
     | '/sell'
     | '/stacey-kovaly'
@@ -296,6 +308,7 @@ export interface RootRouteChildren {
   MarketSnapshotRoute: typeof MarketSnapshotRoute
   MercerCountyRoute: typeof MercerCountyRoute
   MortgageCalculatorRoute: typeof MortgageCalculatorRoute
+  PrivacyRoute: typeof PrivacyRoute
   ReClassCouponsRoute: typeof ReClassCouponsRoute
   SellRoute: typeof SellRoute
   StaceyKovalyRoute: typeof StaceyKovalyRoute
@@ -417,6 +430,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MortgageCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/re-class-coupons': {
       id: '/re-class-coupons'
       path: '/re-class-coupons'
@@ -472,6 +492,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketSnapshotRoute: MarketSnapshotRoute,
   MercerCountyRoute: MercerCountyRoute,
   MortgageCalculatorRoute: MortgageCalculatorRoute,
+  PrivacyRoute: PrivacyRoute,
   ReClassCouponsRoute: ReClassCouponsRoute,
   SellRoute: SellRoute,
   StaceyKovalyRoute: StaceyKovalyRoute,

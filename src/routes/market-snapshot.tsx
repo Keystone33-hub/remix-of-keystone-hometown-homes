@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { LeadForm } from "@/components/lead-form";
 import { CountyGrid, LastUpdated } from "@/components/market-snapshot";
 
@@ -8,7 +9,10 @@ const description =
 
 export const Route = createFileRoute("/market-snapshot")({
   head: () => ({
+    links: siteHead("/market-snapshot").links,
     meta: [
+      ...siteHead("/market-snapshot").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

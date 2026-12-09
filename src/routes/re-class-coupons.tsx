@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { siteHead } from "@/lib/site";
 import { LeadForm } from "@/components/lead-form";
 
 const title = "PA Real Estate Class Coupons | Keystone Signature Realty";
@@ -7,7 +8,10 @@ const description =
 
 export const Route = createFileRoute("/re-class-coupons")({
   head: () => ({
+    links: siteHead("/re-class-coupons").links,
     meta: [
+      ...siteHead("/re-class-coupons").meta,
+      { name: "twitter:card", content: "summary_large_image" },
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
@@ -71,12 +75,7 @@ function Page() {
                   </dd>
                 </div>
               </dl>
-              <a className="btn btn-dark" href="#" aria-disabled="true">
-                Sign up <span className="visually-hidden">(link coming soon)</span>
-                <span className="ph" aria-hidden="true">
-                  [Sign-up link]
-                </span>
-              </a>
+              <button className="btn btn-dark" type="button" disabled>Coming soon</button>
             </article>
             {/* COUPON 2: replace each [bracketed placeholder] below, then delete the "Placeholder" label. */}
             <article className="coupon">
@@ -106,12 +105,7 @@ function Page() {
                   </dd>
                 </div>
               </dl>
-              <a className="btn btn-dark" href="#" aria-disabled="true">
-                Sign up <span className="visually-hidden">(link coming soon)</span>
-                <span className="ph" aria-hidden="true">
-                  [Sign-up link]
-                </span>
-              </a>
+              <button className="btn btn-dark" type="button" disabled>Coming soon</button>
             </article>
             {/* COUPON 3: replace each [bracketed placeholder] below, then delete the "Placeholder" label. */}
             <article className="coupon">
@@ -141,12 +135,7 @@ function Page() {
                   </dd>
                 </div>
               </dl>
-              <a className="btn btn-dark" href="#" aria-disabled="true">
-                Sign up <span className="visually-hidden">(link coming soon)</span>
-                <span className="ph" aria-hidden="true">
-                  [Sign-up link]
-                </span>
-              </a>
+              <button className="btn btn-dark" type="button" disabled>Coming soon</button>
             </article>
           </div>
         </div>
