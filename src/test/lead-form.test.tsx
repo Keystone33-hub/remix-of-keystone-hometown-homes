@@ -32,14 +32,19 @@ describe("Private lead saving", () => {
   it("requires the Home phone in the shared schema", () => {
     expect(contactSchema.safeParse({ name: "Test", email: "test@example.com", phone: "", intent: "buy", message: "" }).success).toBe(false);
   });
-  it("attempts validation and keeps Home open with fallback contacts for an invalid phone", async () => {
+  it("blocks an invalid phone with an inline error and does not save", async () => {
     const { form, input } = renderForm("Home", "letters");
     fireEvent.submit(form);
-    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(screen.getByRole("alert").querySelector('a[href="tel:+14124800393"]')).not.toBeNull());
-    expect(screen.getByRole("alert").querySelector('a[href="mailto:stacey.kovaly@gmail.com"]')).not.toBeNull();
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/highlighted fields/i));
+    expect(save).not.toHaveBeenCalled();
     expect(form.isConnected).toBe(true);
     expect(input.getAttribute("aria-invalid")).toBe("true");
+  });
+  it("blocks a blank required phone on any form", async () => {
+    const { form } = renderForm("Sell", "");
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/highlighted fields/i));
+    expect(save).not.toHaveBeenCalled();
   });
   it("keeps Home open on a failed save with forwarding disabled", async () => {
     save.mockResolvedValue({ ok: false });

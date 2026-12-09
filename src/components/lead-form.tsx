@@ -63,7 +63,7 @@ export function LeadForm({ id, source, leadType, submitLabel, title, note, child
     const form = e.currentTarget;
     setStatus(null);
     const bad = validate(form);
-    if (bad && !(bad instanceof HTMLInputElement && bad.name === "phone")) {
+    if (bad) {
       setStatus({ text: "Please fill in the highlighted fields.", error: true });
       bad.focus();
       return;
