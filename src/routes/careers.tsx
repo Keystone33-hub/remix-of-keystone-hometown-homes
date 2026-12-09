@@ -40,7 +40,7 @@ function Page() {
               <a className="btn btn-primary" href="#careers-form">
                 Start a Confidential Conversation
               </a>
-              <a className="btn btn-outline" href="/re-class-coupons">
+              <a className="btn btn-outline" href="#class-coupons">
                 Getting Licensed? See Class Coupons
               </a>
             </div>
@@ -176,7 +176,51 @@ function Page() {
         </div>
       </section>
 
-      <section className="section bg-cream" aria-labelledby="careers-form-title">
+      <section
+        className="section bg-cream"
+        id="class-coupons"
+        aria-labelledby="class-coupons-title"
+      >
+        <div className="wrap">
+          <div className="section-head center">
+            <p className="eyebrow">Getting licensed?</p>
+            <h2 id="class-coupons-title">Save on your Pennsylvania real estate classes</h2>
+            <hr className="divider" />
+            <p className="muted">
+              Working toward your Pennsylvania real estate license, or need continuing education to
+              renew? Enroll through Keystone's link. Offers are set by the school and may change.
+            </p>
+          </div>
+          <div style={{ maxWidth: 440, margin: "0 auto" }}>
+            <article className="coupon">
+              <h3>The CE Shop</h3>
+              <dl>
+                <div>
+                  <dt>What it covers</dt>
+                  <dd>
+                    Online Pennsylvania real estate pre-licensing, post-licensing and continuing
+                    education
+                  </dd>
+                </div>
+                <div>
+                  <dt>How to save</dt>
+                  <dd>Enroll through Keystone's link below</dd>
+                </div>
+              </dl>
+              <a
+                className="btn btn-dark"
+                href="https://staceykovaly.theceshop.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Shop CE Shop Classes
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="careers-form-title">
         <div className="wrap split">
           <div>
             <p className="eyebrow">Let's talk, privately</p>
@@ -188,7 +232,7 @@ function Page() {
             </p>
             <p>
               Not licensed yet? We mentor new agents, and our{" "}
-              <a href="/re-class-coupons">RE class coupons</a> page can help you get started.
+              <a href="#class-coupons">class coupons</a> can help you get started.
             </p>
           </div>
           <div>
