@@ -47,95 +47,29 @@ function Page() {
             </p>
           </div>
           <div className="grid grid-3">
-            {/* COUPON 1: replace each [bracketed placeholder] below, then delete the "Placeholder" label. */}
             <article className="coupon">
-              <span className="placeholder-label">Placeholder &middot; fill in</span>
-              <h3>
-                <span className="ph">[School or course]</span>
-              </h3>
+              <h3>The CE Shop</h3>
               <dl>
                 <div>
                   <dt>What it covers</dt>
                   <dd>
-                    <span className="ph">[What it covers]</span>
+                    Online Pennsylvania real estate pre-licensing, post-licensing and continuing
+                    education
                   </dd>
                 </div>
                 <div>
-                  <dt>Discount</dt>
-                  <dd>
-                    <span className="ph">[Discount]</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Coupon code</dt>
-                  <dd>
-                    <span className="code">
-                      <span className="ph">[Code]</span>
-                    </span>
-                  </dd>
+                  <dt>How to save</dt>
+                  <dd>Enroll through Keystone's link below</dd>
                 </div>
               </dl>
-              <button className="btn btn-dark" type="button" disabled>Coming soon</button>
-            </article>
-            {/* COUPON 2: replace each [bracketed placeholder] below, then delete the "Placeholder" label. */}
-            <article className="coupon">
-              <span className="placeholder-label">Placeholder &middot; fill in</span>
-              <h3>
-                <span className="ph">[School or course]</span>
-              </h3>
-              <dl>
-                <div>
-                  <dt>What it covers</dt>
-                  <dd>
-                    <span className="ph">[What it covers]</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Discount</dt>
-                  <dd>
-                    <span className="ph">[Discount]</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Coupon code</dt>
-                  <dd>
-                    <span className="code">
-                      <span className="ph">[Code]</span>
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-              <button className="btn btn-dark" type="button" disabled>Coming soon</button>
-            </article>
-            {/* COUPON 3: replace each [bracketed placeholder] below, then delete the "Placeholder" label. */}
-            <article className="coupon">
-              <span className="placeholder-label">Placeholder &middot; fill in</span>
-              <h3>
-                <span className="ph">[School or course]</span>
-              </h3>
-              <dl>
-                <div>
-                  <dt>What it covers</dt>
-                  <dd>
-                    <span className="ph">[What it covers]</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Discount</dt>
-                  <dd>
-                    <span className="ph">[Discount]</span>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Coupon code</dt>
-                  <dd>
-                    <span className="code">
-                      <span className="ph">[Code]</span>
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-              <button className="btn btn-dark" type="button" disabled>Coming soon</button>
+              <a
+                className="btn btn-dark"
+                href="https://staceykovaly.theceshop.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Shop CE Shop Classes
+              </a>
             </article>
           </div>
         </div>
