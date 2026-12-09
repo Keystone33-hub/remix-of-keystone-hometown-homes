@@ -48,7 +48,7 @@ export function legacyRedirect(pathname: string): string | null {
   if (county) return parts.includes("listings") ? "/buy" : county;
 
   // Old single-home pages such as /115-lyon-ave
-  if (parts.length === 1 && /^\d/.test(parts[0])) return "/buy";
+  if (parts.length === 1 && /^\d/.test(parts[0] ?? "")) return "/buy";
 
   return null;
 }
