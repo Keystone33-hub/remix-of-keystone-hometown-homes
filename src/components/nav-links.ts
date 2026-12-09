@@ -42,7 +42,7 @@ export const socials = [
   { name: "Facebook", url: "https://www.facebook.com/HelpingYouBuildYourDreamsOneHomeAtATime" },
   { name: "Instagram", url: "https://www.instagram.com/keystonesignaturerealty" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/stacey-kovaly-204109402" },
-  { name: "YouTube", url: "" },
+  { name: "YouTube", url: "https://www.youtube.com/channel/UC4US_DiH_DxhUPK434J2WbA" },
 ] as const;
 
 export const counties = [
