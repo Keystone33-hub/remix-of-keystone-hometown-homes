@@ -55,7 +55,12 @@ function Page() {
               transaction.
             </p>
             <div className="btn-row mt-3">
-              <a className="btn btn-primary" href="/sell">
+              <a
+                className="btn btn-primary"
+                href="https://staceykovaly.housejet.com/sell"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 What's My Home Worth?
               </a>
               <a className="btn btn-outline" href="/buy">
